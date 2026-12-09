@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="430" viewBox="0 0 480 430">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7a8aa0"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="240" y="30" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#25313f">mini-C 词法 DFA 示意（简化）</text>
+<path d="M 173.0 110.0 L 213.0 110.0" stroke="#4a5a70" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="167.0" y="102.0" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" fill="#4a5a70">start</text>
+<path d="M 231.0 89.0 C 188.0 27.0, 292.0 27.0, 249.0 89.0" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="240.0" y="31.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">空白, \n, \t</text>
+<path d="M 257.0 122.3 Q 307.6 136.9 337.1 180.6" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="307.6" y="132.9" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">int, if, else, while, read, write</text>
+<path d="M 246.5 130.0 Q 258.1 224.1 304.0 307.1" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="258.1" y="220.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">letter, _</text>
+<path d="M 301.5 306.1 C 258.5 244.1, 362.5 244.1, 319.5 306.1" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="310.5" y="248.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">letter, digit, _</text>
+<path d="M 233.5 130.0 Q 187.6 213.0 176.0 307.1" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="187.6" y="209.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">digit</text>
+<path d="M 160.5 306.1 C 117.5 244.1, 221.5 244.1, 178.5 306.1" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="169.5" y="248.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">digit</text>
+<path d="M 223.0 122.3 Q 172.4 136.9 142.9 180.6" fill="none" stroke="#7a8aa0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="172.4" y="132.9" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10.5" fill="#40506a">+, -, *, /, =, ;, (, ), {, }</text>
+<g><circle cx="240.0" cy="110.0" r="21.0" fill="#EAF2FB" stroke="#3d6fb4" stroke-width="1.6"/>
+<text x="240.0" y="114.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11" fill="#20303f">S0</text></g>
+<g><circle cx="354.1" cy="192.9" r="21.0" fill="#EAF2FB" stroke="#3d6fb4" stroke-width="1.6"/>
+<circle cx="354.1" cy="192.9" r="17.0" fill="none" stroke="#3d6fb4" stroke-width="1.4"/>
+<text x="354.1" y="196.9" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11" fill="#20303f">S1</text></g>
+<text x="354.1" y="227.9" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="9" fill="#7a8aa0">int,if,else,while,read,write</text>
+<g><circle cx="310.5" cy="327.1" r="21.0" fill="#EAF2FB" stroke="#3d6fb4" stroke-width="1.6"/>
+<circle cx="310.5" cy="327.1" r="17.0" fill="none" stroke="#3d6fb4" stroke-width="1.4"/>
+<text x="310.5" y="331.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11" fill="#20303f">S2</text></g>
+<text x="310.5" y="362.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="9" fill="#7a8aa0">IDENT</text>
+<g><circle cx="169.5" cy="327.1" r="21.0" fill="#EAF2FB" stroke="#3d6fb4" stroke-width="1.6"/>
+<circle cx="169.5" cy="327.1" r="17.0" fill="none" stroke="#3d6fb4" stroke-width="1.4"/>
+<text x="169.5" y="331.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11" fill="#20303f">S3</text></g>
+<text x="169.5" y="362.1" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="9" fill="#7a8aa0">NUMBER</text>
+<g><circle cx="125.9" cy="192.9" r="21.0" fill="#EAF2FB" stroke="#3d6fb4" stroke-width="1.6"/>
+<circle cx="125.9" cy="192.9" r="17.0" fill="none" stroke="#3d6fb4" stroke-width="1.4"/>
+<text x="125.9" y="196.9" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11" fill="#20303f">S4</text></g>
+<text x="125.9" y="227.9" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="9" fill="#7a8aa0">运算符 / 界符</text>
+</svg>
