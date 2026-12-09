@@ -1,0 +1,18 @@
+{
+  "node_type": "Program",
+  "line": 1,
+  "col": 1,
+  "statements": [
+    {
+      "node_type": "WriteStmt",
+      "line": 1,
+      "col": 1,
+      "value": {
+        "node_type": "Ident",
+        "line": 1,
+        "col": 7,
+        "name": "missing"
+      }
+    }
+  ]
+}

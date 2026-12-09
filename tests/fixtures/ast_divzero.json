@@ -1,0 +1,42 @@
+{
+  "node_type": "Program",
+  "line": 1,
+  "col": 1,
+  "statements": [
+    {
+      "node_type": "VarDecl",
+      "line": 1,
+      "col": 1,
+      "name": "x",
+      "init": {
+        "node_type": "BinaryExpr",
+        "line": 1,
+        "col": 9,
+        "op": "/",
+        "left": {
+          "node_type": "Number",
+          "line": 1,
+          "col": 9,
+          "value": 10
+        },
+        "right": {
+          "node_type": "Number",
+          "line": 1,
+          "col": 12,
+          "value": 0
+        }
+      }
+    },
+    {
+      "node_type": "WriteStmt",
+      "line": 2,
+      "col": 1,
+      "value": {
+        "node_type": "Ident",
+        "line": 2,
+        "col": 7,
+        "name": "x"
+      }
+    }
+  ]
+}

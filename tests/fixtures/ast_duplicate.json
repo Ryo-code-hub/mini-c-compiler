@@ -1,0 +1,26 @@
+{
+  "node_type": "Program",
+  "line": 1,
+  "col": 1,
+  "statements": [
+    {
+      "node_type": "VarDecl",
+      "line": 1,
+      "col": 1,
+      "name": "x",
+      "init": null
+    },
+    {
+      "node_type": "VarDecl",
+      "line": 2,
+      "col": 1,
+      "name": "x",
+      "init": {
+        "node_type": "Number",
+        "line": 2,
+        "col": 5,
+        "value": 1
+      }
+    }
+  ]
+}

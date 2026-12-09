@@ -18,6 +18,9 @@ env/
 .DS_Store
 Thumbs.db
 
+# AI 助手本地规划文件
+.trae/
+
 # Build & compiler runtime artifacts
 output/
 *.exe
