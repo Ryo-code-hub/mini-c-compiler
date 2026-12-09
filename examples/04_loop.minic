@@ -1,0 +1,11 @@
+// 04_loop.minic -- while 循环累加 1..5
+// 期望输出：15
+int i;
+int sum;
+sum = 0;
+i = 5;
+while (i > 0) {
+  sum = sum + i;
+  i = i - 1;
+}
+write(sum);

@@ -1,0 +1,4 @@
+// 词法错误：多行注释没有闭合，直到文件结束
+int x;
+/* this comment never ends
+x = 1;

@@ -1,0 +1,14 @@
+// 03_branch.minic -- 嵌套 if/else，验证 else 与最近的 if 配对
+// 推荐输入：15
+// 期望输出：2
+int x;
+read(x);
+if (x > 0) {
+  if (x > 10) {
+    write(2);
+  } else {
+    write(1);
+  }
+} else {
+  write(0);
+}

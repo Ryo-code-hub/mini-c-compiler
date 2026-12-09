@@ -1,0 +1,10 @@
+// 语法错误：不支持连续比较 a < b < c
+int a;
+int b;
+int c;
+a = 1;
+b = 2;
+c = 3;
+if (a < b < c) {
+  write(a);
+}
