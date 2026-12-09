@@ -959,8 +959,8 @@ def probe_environment() -> list[dict[str, Any]]:
         checks.append({"name": name, "ok": ok, "detail": detail, "hint": hint})
 
     add("Python", sys.version_info >= (3, 10), sys.version.split()[0], "需要 Python 3.10+")
-    add("词法规则 rules/minic.lex", (PROJECT_ROOT / "rules" / "minic.lex").exists(), "rules/minic.lex")
-    add("语法规则 rules/minic.cfg", (PROJECT_ROOT / "rules" / "minic.cfg").exists(), "rules/minic.cfg")
+    add("词法规则", (PROJECT_ROOT / "rules" / "minic.lex").exists(), "rules/minic.lex")
+    add("语法规则", (PROJECT_ROOT / "rules" / "minic.cfg").exists(), "rules/minic.cfg")
     add("词法生成器", has_generator("lexer"), "src/lexer_gen/", "等待成员 A 提交生成器")
     add("语法生成器", has_generator("parser"), "src/parser_gen/", "等待成员 B 提交生成器")
     add("词法分析器", has_stage("lexer"), "src/generated/mini_c_lexer.py", "等待成员 A 提交生成器与产物")
