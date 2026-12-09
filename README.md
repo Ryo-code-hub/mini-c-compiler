@@ -143,7 +143,10 @@ mini-c-compiler/
 - [接口说明](docs/接口说明.md)：Token / AST / 错误 / DFA 导出 / 流水线 API / Web API
 - [测试说明](docs/测试说明.md)：测试矩阵、示例清单、联调检查表
 - [程序设计文档](docs/程序设计文档.md)：总体与详细设计（答辩提交版骨架）
+- [程序设计文档 Word 版](docs/程序设计文档.docx)：封面、目录、图表与页眉页脚已排版，提交前补姓名/学号
+- [答辩 PPT](docs/答辩PPT.pptx)：14 页成品（演讲 10 分钟 + 问答 5 分钟）
 - [答辩 PPT 大纲](docs/答辩PPT大纲.md)：15 分钟答辩逐页提纲与演示脚本
+- [文档配图](docs/figures/)：AST 与简化 DFA 示例（由 `scripts/gen_docs_figures.py` 生成）
 - [过程管理指南](docs/过程管理指南.md)：分支/PR/评审/看板与截图清单
 - [GenAI 使用记录](docs/GenAI使用记录.md)：课程要求的工具使用说明
 
