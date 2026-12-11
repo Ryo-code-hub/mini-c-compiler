@@ -217,10 +217,11 @@ python -m src.codegen tests/fixtures/ast_demo.json -o output --run --stdin "5"
 
 - **给 B**：AST 根节点必须是 `Program`；字段严格按第 3 节命名；每个节点尽量填写真实 `line`/`col`，语义报错直接复用。
 - **给 D**：
-  - 只需一行调用：`from src.codegen.pipeline import process_ast_file`；
-  - 或先 `compile_to_ir` 拿 IR 文本再自行保存；
-  - CLI 可捕获 `CompilerError` 与 `ToolchainError` 统一展示；
-  - `process_ast_file` 已返回所有产物路径与运行结果，可直接用于 Web 页面展示。
+  - 语义阶段：`src.semantics.check(ast)` 返回符号表摘要（写入 `symbols.json`），同时把 `llvm_name` 回填到 AST；
+  - IR 阶段：`src.codegen.generate(ast)` 返回 LLVM IR 文本，内部已保证先做语义分析；
+  - 工具链：`src.codegen.toolchain.run_opt` / `build_executable` 可直接调用；
+  - 可视化：`ASTNode` 支持 `node.name`、`node.value`、`node.body` 等属性访问，并为 `IfStmt` 提供 `then`/`else` 别名，可直接把 AST 对象交给 `ast_to_dot`；
+  - 全流程：`from src.codegen.pipeline import process_ast_file`，返回所有产物路径与运行结果，可直接用于 CLI/Web 展示。
 
 ## 9. 答辩讲解要点
 

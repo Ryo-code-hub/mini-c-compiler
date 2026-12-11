@@ -32,6 +32,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+#: 字段别名：可视化等外部模块可能使用更短的字段名。
+#: 只做只读代理，不改变真实存储的字段名。
+_FIELD_ALIASES = {
+    "then": "then_stmt",
+    "else": "else_stmt",
+}
+
 
 def _encode_value(value: Any) -> Any:
     """递归地把 fields 中的 ASTNode/list 转成 JSON 可序列化结构。"""
@@ -92,6 +99,20 @@ class ASTNode:
     # ------------------------------------------------------------------
     # 便捷访问
     # ------------------------------------------------------------------
+    def __getattr__(self, name: str) -> Any:
+        """把 ``fields`` 中的业务字段代理成属性访问。
+
+        这样既支持 ``node.fields["name"]``，也支持 ``node.name``；
+        可视化模块（成员 D）按属性遍历子节点时无需了解 ``fields`` 的嵌套。
+        只对缺失属性生效，不会覆盖 dataclass 自身的 ``node_type``/``line``/``col``。
+        """
+        fields = self.__dict__.get("fields")
+        if isinstance(fields, dict):
+            key = _FIELD_ALIASES.get(name, name)
+            if key in fields:
+                return fields[key]
+        raise AttributeError(f"{type(self).__name__!s} 没有字段 '{name}'")
+
     def child(self, name: str) -> "ASTNode | None":
         """按字段名取单个子节点；字段缺省或为 None 时返回 None。"""
         value = self.fields.get(name)

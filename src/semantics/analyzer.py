@@ -30,6 +30,8 @@ class SemanticAnalyzer:
     def __init__(self) -> None:
         self.scopes = ScopeStack()
         self.warnings: list[str] = []
+        #: 按声明顺序记录所有变量，供 symbols.json 导出。
+        self.symbols: list[SymbolInfo] = []
 
     # ------------------------------------------------------------------
     # 对外入口
@@ -43,11 +45,26 @@ class SemanticAnalyzer:
                 program.col,
             )
 
+        self.symbols = []
         self.scopes.push()  # 全局作用域 s1
         for statement in program.child_list("statements"):
             self.visit_statement(statement)
         self.scopes.pop()
         return program
+
+    def symbol_table(self) -> list[dict[str, object]]:
+        """导出所有已声明变量，供 output/symbols.json 使用。"""
+        return [
+            {
+                "name": info.name,
+                "type": info.type,
+                "scope_id": info.scope_id,
+                "llvm_name": info.llvm_name,
+                "line": info.line,
+                "col": info.col,
+            }
+            for info in self.symbols
+        ]
 
     # ------------------------------------------------------------------
     # 语句
@@ -87,6 +104,7 @@ class SemanticAnalyzer:
 
         info = self.scopes.declare(name, node.line, node.col)
         node.fields["llvm_name"] = info.llvm_name
+        self.symbols.append(info)
 
         initializer = node.child("init")
         if initializer is not None:
