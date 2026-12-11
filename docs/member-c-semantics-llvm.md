@@ -190,9 +190,12 @@ python -m src.codegen tests/fixtures/ast_demo.json -o output --run --stdin "5"
 1. **opt 缺失回退**：本机安装的是 LLVM 23.1.7，官方 Windows 发行包不含 `opt.exe`/`llc.exe`。
    `run_opt` 先探测 `opt`，找不到时改用 `clang -S -emit-llvm -O2`，优化管线相同。
    若答辩要求原样展示 `opt` 命令，可另装 LLVM 18 的 zip 版本。
-2. **MSVC 链接环境**：直接链接手写 IR 时，clang 不会自动带上 stdio 兼容库。
-   `toolchain.py` 会自动定位 `vcvars64.bat`、加载 LIB/INCLUDE，并追加
-   `-llegacy_stdio_definitions`，解决 `undefined symbol: scanf/printf`。
+2. **链接环境自动适配**：直接链接手写 IR 时，clang 不会自动带上 C 运行库。
+   `toolchain.py` 按以下顺序选择：
+   - 若本机有 Visual Studio：自动定位 `vcvars64.bat`、加载 LIB/INCLUDE，并追加
+     `-llegacy_stdio_definitions`，解决 `undefined symbol: scanf/printf`；
+   - 若没有 Visual Studio：回退到 winget 安装的 llvm-mingw（自带 mingw-w64 CRT），
+     无需额外配置即可链接。
 
 ## 7. 测试与验证
 
