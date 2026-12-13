@@ -1,0 +1,8 @@
+// 02_arith.minic -- 运算符优先级与括号
+// 期望输出：7 9
+int a;
+int b;
+a = 1 + 2 * 3;
+b = (1 + 2) * 3;
+write(a);
+write(b);

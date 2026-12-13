@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mini-C 编译器演示</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --border: #e3e6ea;
+    --text: #1f2329;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-weak: #eff4ff;
+    --danger: #b42318;
+    --danger-bg: #fef3f2;
+    --ok: #067647;
+    --ok-bg: #ecfdf3;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 22px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .badge {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--ok-bg); color: var(--ok);
+    font-size: 12px; white-space: nowrap;
+  }
+  .badge.warn { background: #fffaeb; color: #b54708; }
+  .badge.bad { background: var(--danger-bg); color: var(--danger); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(340px, 5fr) minmax(420px, 7fr);
+    gap: 16px;
+    padding: 16px 22px 26px;
+    height: calc(100% - 58px);
+  }
+  @media (max-width: 1000px) {
+    main { grid-template-columns: 1fr; height: auto; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 0;
+    display: flex; flex-direction: column;
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-head h2 { font-size: 13px; margin: 0; font-weight: 600; color: var(--muted); }
+  .panel-body { padding: 14px; min-height: 0; overflow: auto; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  select, input[type="text"], textarea, button {
+    font: inherit; color: inherit;
+  }
+  select, input[type="text"] {
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 9px; background: #fff; outline: none;
+  }
+  select:focus, input[type="text"]:focus, textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak);
+  }
+  button {
+    border: 1px solid var(--border); border-radius: 7px;
+    background: #fff; padding: 6px 13px; cursor: pointer;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  button:hover:not(:disabled) { background: #f2f4f7; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover:not(:disabled) { background: #1d4ed8; }
+  textarea#source {
+    width: 100%; resize: vertical;
+    min-height: 260px;
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; outline: none;
+    font-family: var(--mono); font-size: 13px; line-height: 1.6;
+    tab-size: 4;
+  }
+  .field { margin-top: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input { width: 100%; font-family: var(--mono); }
+  .hint { color: var(--muted); font-size: 12px; }
+  .message { margin-top: 12px; display: none; border-radius: 8px; padding: 10px 12px; font-size: 13px; white-space: pre-wrap; }
+  .message.error { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
+  .message.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #abefc6; }
+  .tabs { display: flex; gap: 2px; flex-wrap: wrap; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .tabs button {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 11px; border-radius: 7px; font-size: 13px;
+  }
+  .tabs button:hover { background: #f2f4f7; }
+  .tabs button.active { background: var(--accent-weak); color: var(--accent); font-weight: 600; }
+  .tab-panel { display: none; padding: 14px; overflow: auto; min-height: 0; }
+  .tab-panel.active { display: block; }
+  .empty { color: var(--muted); text-align: center; padding: 46px 10px; font-size: 13px; }
+  table.tokens { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.tokens th, table.tokens td {
+    text-align: left; padding: 7px 10px; border-bottom: 1px solid #eef1f4; white-space: nowrap;
+  }
+  table.tokens th { color: var(--muted); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: #fff; }
+  table.tokens td.v { font-family: var(--mono); }
+  table.tokens tr:hover td { background: #fafbfc; }
+  .kbd {
+    font-family: var(--mono); font-size: 12px;
+    background: #f2f4f7; border: 1px solid var(--border); border-radius: 5px;
+    padding: 1px 5px;
+  }
+  pre.block {
+    margin: 0; padding: 12px 14px;
+    background: var(--code-bg); color: var(--code-text);
+    border-radius: 8px; overflow: auto;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
+    max-height: 62vh;
+  }
+  pre.block.light {
+    background: #f8fafc; color: #0f172a; border: 1px solid var(--border);
+  }
+  .img-wrap { text-align: center; }
+  .img-wrap img {
+    max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: #fff;
+  }
+  .img-actions { display: flex; gap: 8px; justify-content: center; margin: 10px 0 4px; }
+  .img-actions a {
+    color: var(--accent); text-decoration: none; font-size: 12px;
+    border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px;
+  }
+  .img-actions a:hover { background: var(--accent-weak); }
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .figure-title { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip {
+    font-size: 12px; padding: 2px 9px; border-radius: 999px;
+    background: #f2f4f7; color: #344054; border: 1px solid var(--border);
+  }
+  .chip.ok { background: var(--ok-bg); color: var(--ok); border-color: #abefc6; }
+  .chip.bad { background: var(--danger-bg); color: var(--danger); border-color: #fecdca; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  .spinner {
+    display: inline-block; width: 13px; height: 13px;
+    border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff;
+    border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -2px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer { color: var(--muted); font-size: 12px; padding: 0 22px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>mini-C 编译器 / 编译器生成器</h1>
+    <div class="sub">词法生成器 · LR(1) 语法生成器 · 语义分析 · LLVM IR · Graphviz 可视化</div>
+  </div>
+  <span id="health" class="badge"><span class="dot"></span>正在检查环境…</span>
+</header>
+
+<main>
+  <!-- 左：源码输入 -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>源码</h2>
+      <div class="toolbar" style="margin-left:auto">
+        <select id="example-select" title="载入示例程序">
+          <option value="">示例程序…</option>
+        </select>
+      </div>
+    </div>
+    <div class="panel-body" style="display:flex;flex-direction:column;gap:10px">
+      <textarea id="source" spellcheck="false" placeholder="在此输入 mini-C 源码，例如：
+int main;
+int x;
+x = 1;
+while (x <= 5) {
+  write(x);
+  x = x + 1;
+}"></textarea>
+      <div>
+        <div class="field" style="margin-top:0">
+          <label for="stdin">程序标准输入（read 依次读取，可留空）</label>
+          <input id="stdin" type="text" placeholder="例如：10 20">
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="btn-compile" class="primary">编译</button>
+        <button id="btn-run">编译并运行</button>
+        <button id="btn-clear" title="清空输出">清空结果</button>
+        <span class="hint" id="status-hint">Ctrl+Enter 快速编译</span>
+      </div>
+      <div id="message" class="message"></div>
+    </div>
+  </section>
+
+  <!-- 右：结果 -->
+  <section class="panel">
+    <div class="tabs" id="tabs">
+      <button data-target="tab-tokens" class="active">Token 表</button>
+      <button data-target="tab-ast">AST</button>
+      <button data-target="tab-dfa">DFA</button>
+      <button data-target="tab-ir">原始 IR</button>
+      <button data-target="tab-ir-opt">优化后 IR</button>
+      <button data-target="tab-run">运行输出</button>
+      <button data-target="tab-report">编译报告</button>
+      <button data-target="tab-rules">词法/语法规则</button>
+    </div>
+
+    <div id="tab-tokens" class="tab-panel active">
+      <div class="empty" id="tokens-empty">编译后在此展示词法分析得到的 Token 内部表达。</div>
+      <div id="tokens-body" style="display:none">
+        <div class="meta" id="tokens-meta"></div>
+        <table class="tokens">
+          <thead><tr><th>#</th><th>类型 type</th><th>值 value</th><th>行 line</th><th>列 col</th></tr></thead>
+          <tbody id="tokens-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-ast" class="tab-panel">
+      <div class="empty" id="ast-empty">编译后在此展示 Graphviz 渲染的 AST（SVG，可下载 PNG）。</div>
+      <div id="ast-body" style="display:none"></div>
+    </div>
+
+    <div id="tab-dfa" class="tab-panel">
+      <div class="empty" id="dfa-empty">尚未导出 DFA 结构。生成器导出 dfa.json 后，此处展示最小化前后的状态图。</div>
+      <div id="dfa-body" style="display:none" class="grid2"></div>
+    </div>
+
+    <div id="tab-ir" class="tab-panel">
+      <div class="empty" id="ir-empty">编译后在此展示 .ll 原始 LLVM IR。</div>
+      <pre class="block" id="ir-body" style="display:none"></pre>
+    </div>
+
+    <div id="tab-ir-opt" class="tab-panel">
+      <div class="empty" id="ir-opt-empty">执行 opt -O2 后在此展示优化前后的差异。</div>
+      <pre class="block" id="ir-opt-body" style="display:none"></pre>
+    </div>
+
+    <div id="tab-run" class="tab-panel">
+      <div class="empty" id="run-empty">点击「编译并运行」后在此展示程序输出。</div>
+      <div id="run-body" style="display:none">
+        <div class="meta" id="run-meta"></div>
+        <pre class="block" id="run-stdout"></pre>
+        <details id="run-stderr-wrap" style="display:none">
+          <summary>标准错误</summary>
+          <pre class="block light" id="run-stderr"></pre>
+        </details>
+      </div>
+    </div>
+
+    <div id="tab-report" class="tab-panel">
+      <div class="empty" id="report-empty">编译后在此展示 /api 返回的完整编译报告。</div>
+      <pre class="block light" id="report-body" style="display:none"></pre>
+    </div>
+
+    <div id="tab-rules" class="tab-panel">
+      <div class="empty">正在读取 rules/ 目录…</div>
+      <div id="rules-body" style="display:none"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  产物默认保存在 <span class="kbd">output/web/</span>；相同请求亦可复现为
+  <span class="kbd">python -m src.cli compile &lt;源码&gt; --run</span>。
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var els = {
+    source: document.getElementById("source"),
+    stdin: document.getElementById("stdin"),
+    compile: document.getElementById("btn-compile"),
+    run: document.getElementById("btn-run"),
+    clear: document.getElementById("btn-clear"),
+    message: document.getElementById("message"),
+    health: document.getElementById("health"),
+    exampleSelect: document.getElementById("example-select"),
+    statusHint: document.getElementById("status-hint"),
+    tabs: document.getElementById("tabs")
+  };
+  var last = null;
+
+  // ---------------- 基础工具 ----------------
+  function $(id) { return document.getElementById(id); }
+  function text(node, value) { node.textContent = value == null ? "" : String(value); }
+  function show(node, visible) { node.style.display = visible ? "" : "none"; }
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function findImage(prefix) {
+    if (!last || !last.images) return null;
+    var keys = Object.keys(last.images);
+    var preferred = ["svg", "png", "jpg", "jpeg", "webp", "gif"];
+    for (var i = 0; i < preferred.length; i++) {
+      var key = prefix + "_" + preferred[i];
+      if (keys.indexOf(key) >= 0) return { key: key, url: last.images[key] };
+    }
+    for (var j = 0; j < keys.length; j++) {
+      if (keys[j].indexOf(prefix + "_") === 0) return { key: keys[j], url: last.images[keys[j]] };
+    }
+    return null;
+  }
+  function dotFor(prefix) {
+    if (!last || !last.dot_sources) return null;
+    var keys = Object.keys(last.dot_sources);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i] === prefix + "_dot" || keys[i].indexOf(prefix + "_") === 0 && keys[i].slice(-4) === ".dot") {
+        return last.dot_sources[keys[i]];
+      }
+    }
+    return null;
+  }
+  function setMessage(kind, content) {
+    if (!kind) { els.message.className = "message"; els.message.textContent = ""; return; }
+    els.message.className = "message " + kind;
+    els.message.textContent = content;
+  }
+  function setBusy(busy) {
+    els.compile.disabled = busy;
+    els.run.disabled = busy;
+    els.compile.innerHTML = busy ? '<span class="spinner"></span> 编译中…' : "编译";
+    els.run.innerHTML = busy ? '<span class="spinner"></span> 运行中…' : "编译并运行";
+  }
+  function activateTab(target) {
+    Array.prototype.forEach.call(els.tabs.querySelectorAll("button"), function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-target") === target);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-panel"), function (panel) {
+      panel.classList.toggle("active", panel.id === target);
+    });
+  }
+
+  // ---------------- 健康检查 ----------------
+  function checkHealth() {
+    fetch("/api/health").then(function (res) { return res.json(); }).then(function (data) {
+      var total = data.total || 0, ready = data.ready || 0;
+      els.health.className = "badge " + (ready === total ? "" : (ready >= total / 2 ? "warn" : "bad"));
+      els.health.innerHTML = '<span class="dot"></span>环境 ' + ready + "/" + total + " 项就绪";
+      els.health.title = (data.checks || []).map(function (c) {
+        return (c.ok ? "[OK] " : "[--] ") + c.name + "：" + c.detail;
+      }).join("\n");
+    }).catch(function () {
+      els.health.className = "badge bad";
+      els.health.innerHTML = '<span class="dot"></span>后端未连接';
+    });
+  }
+
+  // ---------------- 示例与规则 ----------------
+  function loadExamples() {
+    fetch("/api/examples").then(function (res) { return res.json(); }).then(function (data) {
+      (data.examples || []).forEach(function (item) {
+        var option = document.createElement("option");
+        option.value = item.name;
+        option.textContent = item.name;
+        option.dataset.source = item.source;
+        els.exampleSelect.appendChild(option);
+      });
+    }).catch(function () { /* 示例加载失败不阻塞演示 */ });
+  }
+  els.exampleSelect.addEventListener("change", function () {
+    var option = els.exampleSelect.options[els.exampleSelect.selectedIndex];
+    if (option && option.dataset.source) {
+      els.source.value = option.dataset.source;
+      setMessage(null, "");
+    }
+  });
+
+  var rulesLoaded = false;
+  function loadRules() {
+    if (rulesLoaded) return;
+    rulesLoaded = true;
+    fetch("/api/rules").then(function (res) { return res.json(); }).then(function (data) {
+      var body = $("rules-body");
+      body.innerHTML = "";
+      [["词法规则 minic.lex", data.lexer], ["语法规则 minic.cfg", data.parser]].forEach(function (pair) {
+        var title = document.createElement("h3");
+        title.style.fontSize = "13px";
+        title.style.margin = "4px 0 8px";
+        title.textContent = pair[0] + (pair[1].exists ? "" : "（尚未提交）");
+        body.appendChild(title);
+        var pre = document.createElement("pre");
+        pre.className = "block light";
+        pre.textContent = pair[1].exists ? pair[1].content : "文件不存在：" + pair[1].path;
+        body.appendChild(pre);
+      });
+      body.querySelector(".empty") || null;
+      var placeholder = document.querySelector("#tab-rules .empty");
+      if (placeholder) placeholder.style.display = "none";
+      show(body, true);
+    }).catch(function () {
+      rulesLoaded = false;
+    });
+  }
+
+  // ---------------- 渲染各 Tab ----------------
+  function renderTokens(tokens) {
+    var rows = $("tokens-rows");
+    rows.innerHTML = "";
+    if (!tokens || !tokens.length) {
+      show($("tokens-body"), false);
+      show($("tokens-empty"), true);
+      text($("tokens-empty"), "没有 Token 输出。");
+      return;
+    }
+    tokens.forEach(function (tok, index) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + (index + 1) + "</td><td>" + esc(tok.type) + "</td><td class=\"v\">"
+        + esc(tok.value) + "</td><td>" + esc(tok.line) + "</td><td>" + esc(tok.col) + "</td>";
+      rows.appendChild(tr);
+    });
+    var meta = $("tokens-meta");
+    meta.innerHTML = "";
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = "共 " + tokens.length + " 个 Token（含 EOF）";
+    meta.appendChild(chip);
+    show($("tokens-empty"), false);
+    show($("tokens-body"), true);
+  }
+
+  function renderFigure(prefix, container) {
+    var img = findImage(prefix);
+    if (img) {
+      var wrap = document.createElement("div");
+      wrap.className = "img-wrap";
+      var image = document.createElement("img");
+      image.src = img.url;
+      image.alt = prefix;
+      wrap.appendChild(image);
+      var actions = document.createElement("div");
+      actions.className = "img-actions";
+      var same = document.createElement("a");
+      same.href = img.url; same.download = img.key; same.textContent = "下载 " + img.key.split("_").pop().toUpperCase();
+      actions.appendChild(same);
+      wrap.appendChild(actions);
+      container.appendChild(wrap);
+      return;
+    }
+    var dot = dotFor(prefix);
+    if (dot) {
+      var details = document.createElement("details");
+      details.open = true;
+      var summary = document.createElement("summary");
+      summary.textContent = "Graphviz 未安装，已生成 DOT 源码（可复制到本地渲染）";
+      var pre = document.createElement("pre");
+      pre.className = "block"; pre.textContent = dot;
+      details.appendChild(summary); details.appendChild(pre);
+      container.appendChild(details);
+      return;
+    }
+    var empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "没有 " + prefix + " 图像产物。";
+    container.appendChild(empty);
+  }
+
+  function renderAst() {
+    var body = $("ast-body");
+    body.innerHTML = "";
+    if (!last || (!findImage("ast") && !dotFor("ast"))) {
+      show(body, false); show($("ast-empty"), true);
+      text($("ast-empty"), last ? "本次编译没有 AST 图（检查 Graphviz 与语法分析器输出）。" : "编译后在此展示 Graphviz 渲染的 AST。");
+      return;
+    }
+    renderFigure("ast", body);
+    show($("ast-empty"), false); show(body, true);
+  }
+
+  function renderDfa() {
+    var body = $("dfa-body");
+    body.innerHTML = "";
+    var hasBefore = findImage("dfa_before") || dotFor("dfa_before");
+    var hasAfter = findImage("dfa_min") || findImage("dfa_after") || dotFor("dfa_min") || dotFor("dfa_after");
+    if (!hasBefore && !hasAfter) {
+      show(body, false); show($("dfa-empty"), true);
+      return;
+    }
+    var definition = [
+      ["最小化前 DFA", "dfa_before"],
+      ["最小化后 DFA", hasAfter ? (findImage("dfa_min") ? "dfa_min" : "dfa_after") : "dfa_min"]
+    ];
+    definition.forEach(function (pair) {
+      var section = document.createElement("div");
+      var title = document.createElement("p");
+      title.className = "figure-title";
+      title.textContent = pair[0];
+      section.appendChild(title);
+      renderFigure(pair[1], section);
+      body.appendChild(section);
+    });
+    show($("dfa-empty"), false); show(body, true);
+  }
+
+  function renderIr(prefix) {
+    var isOpt = prefix === "ir_opt";
+    var body = $(isOpt ? "ir-opt-body" : "ir-body");
+    var empty = $(isOpt ? "ir-opt-empty" : "ir-empty");
+    var content = last ? last[prefix] : "";
+    if (!content) {
+      show(body, false); show(empty, true);
+      return;
+    }
+    text(body, content);
+    show(empty, false); show(body, true);
+  }
+
+  function renderRun(runData) {
+    var body = $("run-body");
+    var empty = $("run-empty");
+    if (!runData) {
+      show(body, false); show(empty, true);
+      if (last) text(empty, "已编译但未运行。点击「编译并运行」查看输出。");
+      return;
+    }
+    var meta = $("run-meta");
+    meta.innerHTML = "";
+    var rc = document.createElement("span");
+    rc.className = "chip " + (runData.returncode === 0 ? "ok" : "bad");
+    rc.textContent = "退出码 " + runData.returncode;
+    meta.appendChild(rc);
+    var stdout = (runData.stdout || "").replace(/\s+$/, "");
+    text($("run-stdout"), stdout || "（无标准输出）");
+    var stderr = (runData.stderr || "").replace(/\s+$/, "");
+    text($("run-stderr"), stderr);
+    show($("run-stderr-wrap"), !!stderr);
+    show(empty, false); show(body, true);
+  }
+
+  function renderReport(report) {
+    var body = $("report-body");
+    if (!report) {
+      show(body, false); show($("report-empty"), true);
+      return;
+    }
+    text(body, JSON.stringify(report, null, 2));
+    show($("report-empty"), false); show(body, true);
+  }
+
+  function renderAll(data) {
+    last = data;
+    renderTokens(data.tokens);
+    renderAst();
+    renderDfa();
+    renderIr("ir");
+    renderIr("ir_opt");
+    renderRun(data.run);
+    renderReport(data.report);
+  }
+
+  // ---------------- 编译请求 ----------------
+  function compile(run) {
+    var source = els.source.value;
+    if (!source.trim()) {
+      setMessage("error", "请先输入 mini-C 源码，或从右上角载入示例程序。");
+      return;
+    }
+    setBusy(true);
+    setMessage(null, "");
+    els.statusHint.textContent = run ? "正在编译并运行…" : "正在编译…";
+    fetch("/api/compile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: source, stdin: els.stdin.value, run: run })
+    }).then(function (res) { return res.json(); }).then(function (data) {
+      if (!data.ok) {
+        var where = data.line ? "（第 " + data.line + " 行" + (data.col ? "，第 " + data.col + " 列" : "") + "）" : "";
+        var stage = data.stage ? "[" + data.stage + "] " : "";
+        setMessage("error", stage + (data.formatted || data.message || "编译失败") + where);
+        return;
+      }
+      setMessage("ok", "编译成功 · 产物目录：" + data.out_dir);
+      last = data;
+      renderAll(data);
+      activateTab("tab-tokens");
+    }).catch(function (err) {
+      setMessage("error", "请求失败：" + err);
+    }).finally(function () {
+      setBusy(false);
+      els.statusHint.textContent = "Ctrl+Enter 快速编译";
+      checkHealth();
+    });
+  }
+
+  els.compile.addEventListener("click", function () { compile(false); });
+  els.run.addEventListener("click", function () { compile(true); });
+  els.clear.addEventListener("click", function () {
+    last = null;
+    setMessage(null, "");
+    renderAll({});
+    show($("tokens-empty"), true);
+    text($("tokens-empty"), "编译后在此展示词法分析得到的 Token 内部表达。");
+    text($("run-empty"), "点击「编译并运行」后在此展示程序输出。");
+  });
+  els.tabs.addEventListener("click", function (event) {
+    var btn = event.target.closest("button[data-target]");
+    if (btn) {
+      activateTab(btn.getAttribute("data-target"));
+      if (btn.getAttribute("data-target") === "tab-rules") loadRules();
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      compile(false);
+    }
+  });
+
+  // 初始演示源码：覆盖声明/赋值/条件/循环/输入输出五类语句。
+  els.source.value = [
+    "/* mini-C 演示：五类语句齐全 */",
+    "int n;",
+    "int sum;",
+    "int i;",
+    "read(n);",
+    "sum = 0;",
+    "i = 1;",
+    "while (i <= n) {",
+    "  if (i == 3) {",
+    "    write(i * 10);",
+    "  } else {",
+    "    sum = sum + i;",
+    "  }",
+    "  i = i + 1;",
+    "}",
+    "write(sum);"
+  ].join("\n");
+
+  checkHealth();
+  loadExamples();
+})();
+</script>
+</body>
+</html>

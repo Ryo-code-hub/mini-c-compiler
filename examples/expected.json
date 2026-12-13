@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "description": "成员 D 的端到端测试清单：programs 给出推荐输入与期望标准输出，errors 给出每个负向样例应当失败的阶段。行号只是提示，测试只断言行号 > 0。",
+  "statement_kinds": ["变量声明", "赋值", "条件分支", "循环", "输入输出"],
+  "programs": [
+    {
+      "file": "demo.minic",
+      "stdin": "3\n",
+      "stdout": "30\n3\n",
+      "covers": ["变量声明", "赋值", "条件分支", "循环", "输入输出"]
+    },
+    {
+      "file": "01_io.minic",
+      "stdin": "41\n",
+      "stdout": "41\n42\n",
+      "covers": ["变量声明", "输入输出"]
+    },
+    {
+      "file": "02_arith.minic",
+      "stdin": "",
+      "stdout": "7\n9\n",
+      "covers": ["赋值", "输入输出"]
+    },
+    {
+      "file": "03_branch.minic",
+      "stdin": "15\n",
+      "stdout": "2\n",
+      "covers": ["条件分支", "输入输出"]
+    },
+    {
+      "file": "04_loop.minic",
+      "stdin": "",
+      "stdout": "15\n",
+      "covers": ["循环", "变量声明", "赋值", "输入输出"]
+    },
+    {
+      "file": "05_scope.minic",
+      "stdin": "",
+      "stdout": "2\n1\n",
+      "covers": ["变量声明", "赋值", "输入输出"]
+    }
+  ],
+  "errors": [
+    {
+      "file": "errors/lex_illegal_char.minic",
+      "stage": "词法分析",
+      "line": 3,
+      "reason": "非法字符 @"
+    },
+    {
+      "file": "errors/lex_unclosed_comment.minic",
+      "stage": "词法分析",
+      "line": 2,
+      "reason": "多行注释未闭合"
+    },
+    {
+      "file": "errors/syntax_missing_semicolon.minic",
+      "stage": "语法分析",
+      "line": 2,
+      "reason": "变量声明缺少分号"
+    },
+    {
+      "file": "errors/syntax_unbalanced_brace.minic",
+      "stage": "语法分析",
+      "line": 5,
+      "reason": "花括号不匹配"
+    },
+    {
+      "file": "errors/syntax_chained_compare.minic",
+      "stage": "语法分析",
+      "line": 7,
+      "reason": "不支持连续比较"
+    },
+    {
+      "file": "errors/semantic_undeclared.minic",
+      "stage": "语义分析",
+      "line": 2,
+      "reason": "变量未声明即使用"
+    },
+    {
+      "file": "errors/semantic_duplicate.minic",
+      "stage": "语义分析",
+      "line": 3,
+      "reason": "同一作用域重复声明"
+    },
+    {
+      "file": "errors/semantic_divide_zero.minic",
+      "stage": "语义分析",
+      "line": 3,
+      "reason": "除以常量 0"
+    }
+  ]
+}

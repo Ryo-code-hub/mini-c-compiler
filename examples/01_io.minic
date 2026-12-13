@@ -1,0 +1,7 @@
+// 01_io.minic -- read 一个整数，再打印它和它的后继
+// 推荐输入：41
+// 期望输出：41 42
+int value;
+read(value);
+write(value);
+write(value + 1);
