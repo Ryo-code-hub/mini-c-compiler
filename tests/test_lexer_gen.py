@@ -16,11 +16,17 @@ from src.common import (
 )
 from src.lexer_gen import (
     CharSet,
+    OTHER_SYMBOL,
     RegexTokenKind,
+    build_combined_nfa,
+    build_regex_nfa,
+    epsilon_closure,
     insert_concat,
+    move,
     parse_lex_file,
     parse_lex_rules,
     regex_to_postfix,
+    subset_construction,
     tokenize_regex,
 )
 
@@ -221,6 +227,104 @@ class TestRegexParser(unittest.TestCase):
             with self.subTest(pattern=pattern):
                 with self.assertRaises(ValueError):
                     regex_to_postfix(pattern)
+
+
+class TestThompsonAndSubsetConstruction(unittest.TestCase):
+    def test_classic_dragon_book_regex(self) -> None:
+        # 龙书经典例题：(a|b)*abb
+        nfa = build_regex_nfa("(a|b)*abb", rule_name="ABB")
+        self.assertGreater(nfa.state_count, 5)
+        self.assertEqual(len(nfa.accept_states), 1)
+
+        dfa = subset_construction(nfa)
+        self.assertGreaterEqual(dfa.state_count, 4)
+
+        for accepted in ("abb", "aabb", "babb", "abababb", "bbbbabb"):
+            rule = dfa.match_full(accepted)
+            self.assertIsNotNone(rule, f"应接受 {accepted!r}")
+            assert rule is not None
+            self.assertEqual(rule.name, "ABB")
+
+        for rejected in ("", "a", "ab", "aba", "abba", "abc"):
+            self.assertIsNone(dfa.match_full(rejected), f"应拒绝 {rejected!r}")
+
+    def test_plus_and_optional_operators(self) -> None:
+        dfa_plus = subset_construction(build_regex_nfa("a+", rule_name="A_PLUS"))
+        self.assertIsNone(dfa_plus.match_full(""))
+        self.assertIsNotNone(dfa_plus.match_full("a"))
+        self.assertIsNotNone(dfa_plus.match_full("aaaa"))
+
+        dfa_opt = subset_construction(build_regex_nfa("a?b", rule_name="OPT"))
+        self.assertIsNotNone(dfa_opt.match_full("b"))
+        self.assertIsNotNone(dfa_opt.match_full("ab"))
+        self.assertIsNone(dfa_opt.match_full("aab"))
+        self.assertIsNone(dfa_opt.match_full(""))
+
+    def test_epsilon_closure_and_move(self) -> None:
+        nfa = build_regex_nfa("a|b", rule_name="AB")
+        start_closure = epsilon_closure(nfa, (nfa.start,))
+        # 全局初态能经 ε 到达两个分支初态，至少 3 个状态
+        self.assertGreaterEqual(len(start_closure), 3)
+        moved_a = move(nfa, start_closure, "a")
+        self.assertEqual(len(moved_a), 1)
+        after_a = epsilon_closure(nfa, moved_a)
+        self.assertTrue(any(sid in nfa.accept_states for sid in after_a))
+
+    def test_combined_minic_lex_dfa(self) -> None:
+        rule_set = parse_lex_file(MINIC_LEX)
+        nfa = build_combined_nfa(rule_set)
+        dfa = subset_construction(nfa)
+
+        # 确认包含 <OTHER> 哨兵符号以支持单行中文注释
+        self.assertTrue(dfa.has_other)
+        self.assertIn(OTHER_SYMBOL, dfa.alphabet)
+
+        # 1. 关键字严格优先于 IDENT，且区分大小写
+        for kw in ("int", "if", "else", "while", "read", "write"):
+            rule = dfa.match_full(kw)
+            self.assertIsNotNone(rule)
+            assert rule is not None
+            self.assertEqual(rule.name, kw)
+
+        for ident in ("int1", "integer", "INT", "If", "_count_2", "sum"):
+            rule = dfa.match_full(ident)
+            self.assertIsNotNone(rule)
+            assert rule is not None
+            self.assertEqual(rule.name, "IDENT", f"{ident!r} 应识别为 IDENT")
+
+        # 2. 整型常数
+        for num in ("0", "42", "987654"):
+            rule = dfa.match_full(num)
+            self.assertIsNotNone(rule)
+            assert rule is not None
+            self.assertEqual(rule.name, "NUMBER")
+        self.assertIsNone(dfa.match_full("12abc"))
+
+        # 3. 运算符与界符
+        for op in ("==", "!=", "<=", ">=", "<", ">", "+", "-", "*", "/", "=", ";", ",", "(", ")", "{", "}"):
+            rule = dfa.match_full(op)
+            self.assertIsNotNone(rule, f"应接受运算符/界符 {op!r}")
+            assert rule is not None
+            self.assertEqual(rule.name, op)
+
+        # 4. 空白与含中文的单行注释
+        ws_rule = dfa.match_full(" \t\r\n ")
+        self.assertIsNotNone(ws_rule)
+        assert ws_rule is not None
+        self.assertTrue(ws_rule.skip)
+        self.assertEqual(ws_rule.name, "WHITESPACE")
+
+        comment_rule = dfa.match_full("// demo.minic -- 答辩演示主程序 @#$")
+        self.assertIsNotNone(comment_rule)
+        assert comment_rule is not None
+        self.assertTrue(comment_rule.skip)
+        self.assertEqual(comment_rule.name, "LINE_COMMENT")
+        # 单行注释不得跨行
+        self.assertIsNone(dfa.match_full("// line1\nline2"))
+
+        # 5. 非法字符在初态下被拒绝
+        for bad in ("@", "$", "!", "答"):
+            self.assertIsNone(dfa.match_full(bad), f"非法词素 {bad!r} 应被拒绝")
 
 
 if __name__ == "__main__":
