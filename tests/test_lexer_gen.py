@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import importlib.util
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,6 +19,8 @@ from src.common import (
     Token,
     make_eof,
 )
+from src import pipeline
+from src.generated import mini_c_lexer
 from src.lexer_gen import (
     CharSet,
     DFA,
@@ -27,6 +33,7 @@ from src.lexer_gen import (
     compress_symbols,
     epsilon_closure,
     export_dfa_bundle,
+    generate_lexer,
     insert_concat,
     minimize_dfa,
     move,
@@ -426,6 +433,135 @@ class TestDfaMinimizationAndExport(unittest.TestCase):
             self.assertTrue(rendered.dot_path.exists())
             self.assertIn("svg", rendered.outputs)
             self.assertTrue(rendered.outputs["svg"].exists())
+
+
+class TestGeneratedLexerAndPipelineIntegration(unittest.TestCase):
+    def test_pipeline_discovers_lexer_generator_and_artifacts(self) -> None:
+        self.assertTrue(pipeline.has_generator("lexer"))
+        self.assertTrue(pipeline.has_stage("lexer"))
+        with tempfile.TemporaryDirectory() as tmp:
+            dfa_file = pipeline.discover_dfa_file(Path(tmp))
+            self.assertIsNotNone(dfa_file)
+            assert dfa_file is not None
+            self.assertEqual(dfa_file.name, "mini_c_dfa.json")
+
+    def test_maximal_munch_and_multiline_block_comment_positions(self) -> None:
+        code = "int int1 = 10;\n/* 第一行\n第二行 */x<=20;"
+        tokens = mini_c_lexer.tokenize(code)
+        pairs = [(t.type, t.value, t.line, t.col) for t in tokens]
+        self.assertEqual(
+            pairs,
+            [
+                ("int", "int", 1, 1),
+                ("IDENT", "int1", 1, 5),
+                ("=", "=", 1, 10),
+                ("NUMBER", "10", 1, 12),
+                (";", ";", 1, 14),
+                ("IDENT", "x", 3, 7),
+                ("<=", "<=", 3, 8),
+                ("NUMBER", "20", 3, 10),
+                (";", ";", 3, 12),
+                ("EOF", "$", 3, 13),
+            ],
+        )
+
+    def test_empty_source_returns_single_eof(self) -> None:
+        tokens = mini_c_lexer.tokenize("")
+        self.assertEqual(len(tokens), 1)
+        self.assertEqual(tokens[0].to_dict(), {"type": "EOF", "value": "$", "line": 1, "col": 1})
+
+    def test_all_positive_examples_tokenize_cleanly(self) -> None:
+        examples_dir = PROJECT_ROOT / "examples"
+        manifest = json.loads((examples_dir / "expected.json").read_text(encoding="utf-8"))
+        for item in manifest["programs"]:
+            source = (examples_dir / item["file"]).read_text(encoding="utf-8")
+            with self.subTest(file=item["file"]):
+                tokens = pipeline.lex_source(source)
+                self.assertGreater(len(tokens), 2)
+                self.assertEqual(tokens[-1].type, EOF_TOKEN_TYPE)
+                self.assertEqual(tokens[-1].value, "$")
+
+    def test_lexical_error_examples_report_exact_locations(self) -> None:
+        errors_dir = PROJECT_ROOT / "examples" / "errors"
+
+        illegal_src = (errors_dir / "lex_illegal_char.minic").read_text(encoding="utf-8")
+        with self.assertRaises(LexicalError) as ctx1:
+            mini_c_lexer.tokenize(illegal_src)
+        self.assertEqual(ctx1.exception.line, 3)
+        self.assertEqual(ctx1.exception.col, 7)
+
+        unclosed_src = (errors_dir / "lex_unclosed_comment.minic").read_text(encoding="utf-8")
+        with self.assertRaises(LexicalError) as ctx2:
+            mini_c_lexer.tokenize(unclosed_src)
+        self.assertEqual(ctx2.exception.line, 3)
+        self.assertEqual(ctx2.exception.col, 1)
+
+        # 验证经由 pipeline.compile_source 包装后同样保留阶段名与行列号
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(pipeline.CompileError) as pctx:
+                pipeline.compile_source(
+                    illegal_src,
+                    out_dir=Path(tmp) / "err",
+                    do_opt=False,
+                    do_build=False,
+                    render_formats=(),
+                )
+            self.assertEqual(pctx.exception.stage, "词法分析")
+            self.assertEqual(pctx.exception.line, 3)
+            self.assertEqual(pctx.exception.col, 7)
+
+    def test_generator_supports_arbitrary_custom_language(self) -> None:
+        # 证明生成器是真正语言无关的：喂一份完全不同的玩具语言规则
+        custom_lex = "\n".join(
+            [
+                "@skip WS : [ \\t\\r\\n]+",
+                "LET : let",
+                "ARROW : ->",
+                "HEX : 0x[0-9a-fA-F]+",
+                "ID : [a-z]+",
+            ]
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            rules_path = tmp_dir / "toy.lex"
+            out_path = tmp_dir / "toy_lexer.py"
+            rules_path.write_text(custom_lex, encoding="utf-8")
+
+            produced = generate_lexer(rules_path, out_path)
+            self.assertEqual(produced, out_path)
+            self.assertTrue(out_path.exists())
+            self.assertTrue((tmp_dir / "toy_lexer_dfa.json").exists())
+
+            spec = importlib.util.spec_from_file_location("toy_lexer_mod", out_path)
+            assert spec is not None and spec.loader is not None
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+
+            toks = module.tokenize("let val -> 0x1fA")
+            self.assertEqual(
+                [(t.type, t.value) for t in toks],
+                [
+                    ("LET", "let"),
+                    ("ID", "val"),
+                    ("ARROW", "->"),
+                    ("HEX", "0x1fA"),
+                    ("EOF", "$"),
+                ],
+            )
+
+    def test_generated_lexer_runs_as_standalone_cli(self) -> None:
+        completed = subprocess.run(
+            [sys.executable, str(PROJECT_ROOT / "src" / "generated" / "mini_c_lexer.py"), str(PROJECT_ROOT / "examples" / "demo.minic")],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        data = json.loads(completed.stdout)
+        self.assertIsInstance(data, list)
+        self.assertEqual(data[0]["type"], "int")
+        self.assertEqual(data[-1]["type"], "EOF")
 
 
 if __name__ == "__main__":
