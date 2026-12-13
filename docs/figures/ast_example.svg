@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="963" height="584" viewBox="0 0 963 584">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8a99ad"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="481" y="26" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#25313f">mini-C AST 示例（覆盖五类语句）</text>
+<g><rect x="402.4" y="68.0" width="76.0" height="34.0" rx="7" ry="7" fill="#EDF7ED" stroke="#3F7D3F" stroke-width="1.4"><title>Program @ line 1, col 1</title></rect>
+<text x="440.4" y="89.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">Program</text>
+</g>
+<path d="M 440.4 102.0 C 440.4 124.0, 66.0 124.0, 66.0 146.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="28.0" y="146.0" width="76.0" height="44.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>VarDecl @ line 1, col 1</title></rect>
+<text x="66.0" y="165.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">VarDecl</text>
+<text x="66.0" y="179.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+<path d="M 66.0 190.0 C 66.0 207.0, 66.0 207.0, 66.0 224.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="28.0" y="224.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>NUMBER @ line 1, col 9</title></rect>
+<text x="66.0" y="243.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">NUMBER</text>
+<text x="66.0" y="257.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">0</text>
+</g>
+<path d="M 440.4 102.0 C 440.4 124.0, 336.5 124.0, 336.5 146.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="294.8" y="146.0" width="83.4" height="34.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>WhileStmt @ line 2, col 1</title></rect>
+<text x="336.5" y="167.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">WhileStmt</text>
+</g>
+<path d="M 336.5 180.0 C 336.5 202.0, 219.0 202.0, 219.0 224.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="181.0" y="224.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>RelExpr @ line 2, col 8</title></rect>
+<text x="219.0" y="243.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">RelExpr</text>
+<text x="219.0" y="257.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">&lt;</text>
+</g>
+<path d="M 219.0 268.0 C 219.0 285.0, 168.0 285.0, 168.0 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="130.0" y="302.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>IDENT @ line 2, col 8</title></rect>
+<text x="168.0" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">IDENT</text>
+<text x="168.0" y="335.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+<path d="M 219.0 268.0 C 219.0 285.0, 270.0 285.0, 270.0 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="232.0" y="302.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>NUMBER @ line 2, col 12</title></rect>
+<text x="270.0" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">NUMBER</text>
+<text x="270.0" y="335.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">10</text>
+</g>
+<path d="M 336.5 180.0 C 336.5 202.0, 454.1 202.0, 454.1 224.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="402.8" y="224.0" width="102.6" height="34.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>CompoundStmt @ line 2, col 15</title></rect>
+<text x="454.1" y="245.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">CompoundStmt</text>
+</g>
+<path d="M 454.1 258.0 C 454.1 280.0, 375.7 280.0, 375.7 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="334.0" y="302.0" width="83.4" height="34.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>WriteStmt @ line 3, col 3</title></rect>
+<text x="375.7" y="323.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">WriteStmt</text>
+</g>
+<path d="M 375.7 336.0 C 375.7 358.0, 375.7 358.0, 375.7 380.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="337.7" y="380.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>IDENT @ line 3, col 9</title></rect>
+<text x="375.7" y="399.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">IDENT</text>
+<text x="375.7" y="413.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+<path d="M 454.1 258.0 C 454.1 280.0, 532.4 280.0, 532.4 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="487.5" y="302.0" width="89.8" height="44.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>AssignStmt @ line 4, col 3</title></rect>
+<text x="532.4" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">AssignStmt</text>
+<text x="532.4" y="335.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+<path d="M 532.4 346.0 C 532.4 363.0, 532.4 363.0, 532.4 380.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="494.4" y="380.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>AddExpr @ line 4, col 7</title></rect>
+<text x="532.4" y="399.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">AddExpr</text>
+<text x="532.4" y="413.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">+</text>
+</g>
+<path d="M 532.4 424.0 C 532.4 441.0, 481.4 441.0, 481.4 458.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="443.4" y="458.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>IDENT @ line 4, col 7</title></rect>
+<text x="481.4" y="477.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">IDENT</text>
+<text x="481.4" y="491.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+<path d="M 532.4 424.0 C 532.4 441.0, 583.4 441.0, 583.4 458.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="545.4" y="458.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>NUMBER @ line 4, col 11</title></rect>
+<text x="583.4" y="477.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">NUMBER</text>
+<text x="583.4" y="491.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">1</text>
+</g>
+<path d="M 440.4 102.0 C 440.4 124.0, 814.8 124.0, 814.8 146.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="776.8" y="146.0" width="76.0" height="34.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>IfStmt @ line 6, col 1</title></rect>
+<text x="814.8" y="167.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">IfStmt</text>
+</g>
+<path d="M 814.8 180.0 C 814.8 202.0, 736.4 202.0, 736.4 224.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="698.4" y="224.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>RelExpr @ line 6, col 5</title></rect>
+<text x="736.4" y="243.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">RelExpr</text>
+<text x="736.4" y="257.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">!=</text>
+</g>
+<path d="M 736.4 268.0 C 736.4 285.0, 685.4 285.0, 685.4 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="647.4" y="302.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>IDENT @ line 6, col 5</title></rect>
+<text x="685.4" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">IDENT</text>
+<text x="685.4" y="335.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+<path d="M 736.4 268.0 C 736.4 285.0, 787.4 285.0, 787.4 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="749.4" y="302.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>NUMBER @ line 6, col 9</title></rect>
+<text x="787.4" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">NUMBER</text>
+<text x="787.4" y="335.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">0</text>
+</g>
+<path d="M 814.8 180.0 C 814.8 202.0, 893.1 202.0, 893.1 224.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="851.4" y="224.0" width="83.4" height="34.0" rx="7" ry="7" fill="#FFF3E0" stroke="#C07A1E" stroke-width="1.4"><title>WriteStmt @ line 7, col 3</title></rect>
+<text x="893.1" y="245.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">WriteStmt</text>
+</g>
+<path d="M 893.1 258.0 C 893.1 280.0, 893.1 280.0, 893.1 302.0" fill="none" stroke="#8a99ad" stroke-width="1.3" marker-end="url(#arrow)"/>
+<g><rect x="855.1" y="302.0" width="76.0" height="44.0" rx="7" ry="7" fill="#E8F1FD" stroke="#3D6FB4" stroke-width="1.4"><title>IDENT @ line 7, col 9</title></rect>
+<text x="893.1" y="321.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#20303f">IDENT</text>
+<text x="893.1" y="335.0" text-anchor="middle" font-family="'Segoe UI', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#20303f">i</text>
+</g>
+</svg>
