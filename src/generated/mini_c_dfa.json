@@ -1,0 +1,2087 @@
+{
+  "dfa": {
+    "states": [
+      {
+        "id": "D0",
+        "label": "D0",
+        "accept": false
+      },
+      {
+        "id": "D1",
+        "label": "D1:WHITESPACE",
+        "accept": true,
+        "token": "WHITESPACE",
+        "skip": true
+      },
+      {
+        "id": "D2",
+        "label": "D2",
+        "accept": false
+      },
+      {
+        "id": "D3",
+        "label": "D3:(",
+        "accept": true,
+        "token": "(",
+        "skip": false
+      },
+      {
+        "id": "D4",
+        "label": "D4:)",
+        "accept": true,
+        "token": ")",
+        "skip": false
+      },
+      {
+        "id": "D5",
+        "label": "D5:*",
+        "accept": true,
+        "token": "*",
+        "skip": false
+      },
+      {
+        "id": "D6",
+        "label": "D6:+",
+        "accept": true,
+        "token": "+",
+        "skip": false
+      },
+      {
+        "id": "D7",
+        "label": "D7:,",
+        "accept": true,
+        "token": ",",
+        "skip": false
+      },
+      {
+        "id": "D8",
+        "label": "D8:-",
+        "accept": true,
+        "token": "-",
+        "skip": false
+      },
+      {
+        "id": "D9",
+        "label": "D9:/",
+        "accept": true,
+        "token": "/",
+        "skip": false
+      },
+      {
+        "id": "D10",
+        "label": "D10:NUMBER",
+        "accept": true,
+        "token": "NUMBER",
+        "skip": false
+      },
+      {
+        "id": "D11",
+        "label": "D11:;",
+        "accept": true,
+        "token": ";",
+        "skip": false
+      },
+      {
+        "id": "D12",
+        "label": "D12:<",
+        "accept": true,
+        "token": "<",
+        "skip": false
+      },
+      {
+        "id": "D13",
+        "label": "D13:=",
+        "accept": true,
+        "token": "=",
+        "skip": false
+      },
+      {
+        "id": "D14",
+        "label": "D14:>",
+        "accept": true,
+        "token": ">",
+        "skip": false
+      },
+      {
+        "id": "D15",
+        "label": "D15:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D16",
+        "label": "D16:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D17",
+        "label": "D17:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D18",
+        "label": "D18:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D19",
+        "label": "D19:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D20",
+        "label": "D20:{",
+        "accept": true,
+        "token": "{",
+        "skip": false
+      },
+      {
+        "id": "D21",
+        "label": "D21:}",
+        "accept": true,
+        "token": "}",
+        "skip": false
+      },
+      {
+        "id": "D22",
+        "label": "D22:!=",
+        "accept": true,
+        "token": "!=",
+        "skip": false
+      },
+      {
+        "id": "D23",
+        "label": "D23:LINE_COMMENT",
+        "accept": true,
+        "token": "LINE_COMMENT",
+        "skip": true
+      },
+      {
+        "id": "D24",
+        "label": "D24:<=",
+        "accept": true,
+        "token": "<=",
+        "skip": false
+      },
+      {
+        "id": "D25",
+        "label": "D25:==",
+        "accept": true,
+        "token": "==",
+        "skip": false
+      },
+      {
+        "id": "D26",
+        "label": "D26:>=",
+        "accept": true,
+        "token": ">=",
+        "skip": false
+      },
+      {
+        "id": "D27",
+        "label": "D27:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D28",
+        "label": "D28:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D29",
+        "label": "D29:if",
+        "accept": true,
+        "token": "if",
+        "skip": false
+      },
+      {
+        "id": "D30",
+        "label": "D30:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D31",
+        "label": "D31:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D32",
+        "label": "D32:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D33",
+        "label": "D33:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D34",
+        "label": "D34:LINE_COMMENT",
+        "accept": true,
+        "token": "LINE_COMMENT",
+        "skip": true
+      },
+      {
+        "id": "D35",
+        "label": "D35:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D36",
+        "label": "D36:int",
+        "accept": true,
+        "token": "int",
+        "skip": false
+      },
+      {
+        "id": "D37",
+        "label": "D37:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D38",
+        "label": "D38:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D39",
+        "label": "D39:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D40",
+        "label": "D40:else",
+        "accept": true,
+        "token": "else",
+        "skip": false
+      },
+      {
+        "id": "D41",
+        "label": "D41:read",
+        "accept": true,
+        "token": "read",
+        "skip": false
+      },
+      {
+        "id": "D42",
+        "label": "D42:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D43",
+        "label": "D43:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false
+      },
+      {
+        "id": "D44",
+        "label": "D44:while",
+        "accept": true,
+        "token": "while",
+        "skip": false
+      },
+      {
+        "id": "D45",
+        "label": "D45:write",
+        "accept": true,
+        "token": "write",
+        "skip": false
+      }
+    ],
+    "start": "D0",
+    "accept": [
+      "D1",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24",
+      "D25",
+      "D26",
+      "D27",
+      "D28",
+      "D29",
+      "D30",
+      "D31",
+      "D32",
+      "D33",
+      "D34",
+      "D35",
+      "D36",
+      "D37",
+      "D38",
+      "D39",
+      "D40",
+      "D41",
+      "D42",
+      "D43",
+      "D44",
+      "D45"
+    ],
+    "transitions": [
+      {
+        "from": "D0",
+        "to": "D1",
+        "symbols": [
+          "\\t",
+          "\\n",
+          "\\r",
+          "SP"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D2",
+        "symbols": [
+          "!"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D3",
+        "symbols": [
+          "("
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D4",
+        "symbols": [
+          ")"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D5",
+        "symbols": [
+          "*"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D6",
+        "symbols": [
+          "+"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D7",
+        "symbols": [
+          ","
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D8",
+        "symbols": [
+          "-"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D9",
+        "symbols": [
+          "/"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D10",
+        "symbols": [
+          "0-9"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D11",
+        "symbols": [
+          ";"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D12",
+        "symbols": [
+          "<"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D13",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D14",
+        "symbols": [
+          ">"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D15",
+        "symbols": [
+          "A-Z",
+          "_",
+          "a-d",
+          "f-h",
+          "j-q",
+          "s-v",
+          "x-z"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D16",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D17",
+        "symbols": [
+          "i"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D18",
+        "symbols": [
+          "r"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D19",
+        "symbols": [
+          "w"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D20",
+        "symbols": [
+          "{"
+        ]
+      },
+      {
+        "from": "D0",
+        "to": "D21",
+        "symbols": [
+          "}"
+        ]
+      },
+      {
+        "from": "D1",
+        "to": "D1",
+        "symbols": [
+          "\\t",
+          "\\n",
+          "\\r",
+          "SP"
+        ]
+      },
+      {
+        "from": "D2",
+        "to": "D22",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "D9",
+        "to": "D23",
+        "symbols": [
+          "/"
+        ]
+      },
+      {
+        "from": "D10",
+        "to": "D10",
+        "symbols": [
+          "0-9"
+        ]
+      },
+      {
+        "from": "D12",
+        "to": "D24",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "D13",
+        "to": "D25",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "D14",
+        "to": "D26",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "D15",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D16",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-k",
+          "m-z"
+        ]
+      },
+      {
+        "from": "D16",
+        "to": "D28",
+        "symbols": [
+          "l"
+        ]
+      },
+      {
+        "from": "D17",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-e",
+          "g-m",
+          "o-z"
+        ]
+      },
+      {
+        "from": "D17",
+        "to": "D29",
+        "symbols": [
+          "f"
+        ]
+      },
+      {
+        "from": "D17",
+        "to": "D30",
+        "symbols": [
+          "n"
+        ]
+      },
+      {
+        "from": "D18",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "D18",
+        "to": "D31",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "D19",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-g",
+          "i-q",
+          "s-z"
+        ]
+      },
+      {
+        "from": "D19",
+        "to": "D32",
+        "symbols": [
+          "h"
+        ]
+      },
+      {
+        "from": "D19",
+        "to": "D33",
+        "symbols": [
+          "r"
+        ]
+      },
+      {
+        "from": "D23",
+        "to": "D34",
+        "symbols": [
+          "!",
+          "(",
+          ")",
+          "*",
+          "+",
+          ",",
+          "-",
+          "/",
+          "0-9",
+          ";",
+          "<",
+          "=",
+          ">",
+          "A-Z",
+          "_",
+          "a-z",
+          "{",
+          "}",
+          "\\t",
+          "\\r",
+          "SP",
+          "OTHER"
+        ]
+      },
+      {
+        "from": "D27",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D28",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-r",
+          "t-z"
+        ]
+      },
+      {
+        "from": "D28",
+        "to": "D35",
+        "symbols": [
+          "s"
+        ]
+      },
+      {
+        "from": "D29",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D30",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-s",
+          "u-z"
+        ]
+      },
+      {
+        "from": "D30",
+        "to": "D36",
+        "symbols": [
+          "t"
+        ]
+      },
+      {
+        "from": "D31",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "b-z"
+        ]
+      },
+      {
+        "from": "D31",
+        "to": "D37",
+        "symbols": [
+          "a"
+        ]
+      },
+      {
+        "from": "D32",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-h",
+          "j-z"
+        ]
+      },
+      {
+        "from": "D32",
+        "to": "D38",
+        "symbols": [
+          "i"
+        ]
+      },
+      {
+        "from": "D33",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-h",
+          "j-z"
+        ]
+      },
+      {
+        "from": "D33",
+        "to": "D39",
+        "symbols": [
+          "i"
+        ]
+      },
+      {
+        "from": "D34",
+        "to": "D34",
+        "symbols": [
+          "!",
+          "(",
+          ")",
+          "*",
+          "+",
+          ",",
+          "-",
+          "/",
+          "0-9",
+          ";",
+          "<",
+          "=",
+          ">",
+          "A-Z",
+          "_",
+          "a-z",
+          "{",
+          "}",
+          "\\t",
+          "\\r",
+          "SP",
+          "OTHER"
+        ]
+      },
+      {
+        "from": "D35",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "D35",
+        "to": "D40",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "D36",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D37",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-c",
+          "e-z"
+        ]
+      },
+      {
+        "from": "D37",
+        "to": "D41",
+        "symbols": [
+          "d"
+        ]
+      },
+      {
+        "from": "D38",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-k",
+          "m-z"
+        ]
+      },
+      {
+        "from": "D38",
+        "to": "D42",
+        "symbols": [
+          "l"
+        ]
+      },
+      {
+        "from": "D39",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-s",
+          "u-z"
+        ]
+      },
+      {
+        "from": "D39",
+        "to": "D43",
+        "symbols": [
+          "t"
+        ]
+      },
+      {
+        "from": "D40",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D41",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D42",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "D42",
+        "to": "D44",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "D43",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "D43",
+        "to": "D45",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "D44",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "D45",
+        "to": "D27",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      }
+    ]
+  },
+  "min_dfa": {
+    "states": [
+      {
+        "id": "M0",
+        "label": "M0",
+        "accept": false,
+        "members": [
+          "D0"
+        ]
+      },
+      {
+        "id": "M1",
+        "label": "M1:WHITESPACE",
+        "accept": true,
+        "token": "WHITESPACE",
+        "skip": true,
+        "members": [
+          "D1"
+        ]
+      },
+      {
+        "id": "M2",
+        "label": "M2",
+        "accept": false,
+        "members": [
+          "D2"
+        ]
+      },
+      {
+        "id": "M3",
+        "label": "M3:(",
+        "accept": true,
+        "token": "(",
+        "skip": false,
+        "members": [
+          "D3"
+        ]
+      },
+      {
+        "id": "M4",
+        "label": "M4:)",
+        "accept": true,
+        "token": ")",
+        "skip": false,
+        "members": [
+          "D4"
+        ]
+      },
+      {
+        "id": "M5",
+        "label": "M5:*",
+        "accept": true,
+        "token": "*",
+        "skip": false,
+        "members": [
+          "D5"
+        ]
+      },
+      {
+        "id": "M6",
+        "label": "M6:+",
+        "accept": true,
+        "token": "+",
+        "skip": false,
+        "members": [
+          "D6"
+        ]
+      },
+      {
+        "id": "M7",
+        "label": "M7:,",
+        "accept": true,
+        "token": ",",
+        "skip": false,
+        "members": [
+          "D7"
+        ]
+      },
+      {
+        "id": "M8",
+        "label": "M8:-",
+        "accept": true,
+        "token": "-",
+        "skip": false,
+        "members": [
+          "D8"
+        ]
+      },
+      {
+        "id": "M9",
+        "label": "M9:/",
+        "accept": true,
+        "token": "/",
+        "skip": false,
+        "members": [
+          "D9"
+        ]
+      },
+      {
+        "id": "M10",
+        "label": "M10:NUMBER",
+        "accept": true,
+        "token": "NUMBER",
+        "skip": false,
+        "members": [
+          "D10"
+        ]
+      },
+      {
+        "id": "M11",
+        "label": "M11:;",
+        "accept": true,
+        "token": ";",
+        "skip": false,
+        "members": [
+          "D11"
+        ]
+      },
+      {
+        "id": "M12",
+        "label": "M12:<",
+        "accept": true,
+        "token": "<",
+        "skip": false,
+        "members": [
+          "D12"
+        ]
+      },
+      {
+        "id": "M13",
+        "label": "M13:=",
+        "accept": true,
+        "token": "=",
+        "skip": false,
+        "members": [
+          "D13"
+        ]
+      },
+      {
+        "id": "M14",
+        "label": "M14:>",
+        "accept": true,
+        "token": ">",
+        "skip": false,
+        "members": [
+          "D14"
+        ]
+      },
+      {
+        "id": "M15",
+        "label": "M15:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D15",
+          "D27"
+        ]
+      },
+      {
+        "id": "M16",
+        "label": "M16:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D16"
+        ]
+      },
+      {
+        "id": "M17",
+        "label": "M17:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D17"
+        ]
+      },
+      {
+        "id": "M18",
+        "label": "M18:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D18"
+        ]
+      },
+      {
+        "id": "M19",
+        "label": "M19:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D19"
+        ]
+      },
+      {
+        "id": "M20",
+        "label": "M20:{",
+        "accept": true,
+        "token": "{",
+        "skip": false,
+        "members": [
+          "D20"
+        ]
+      },
+      {
+        "id": "M21",
+        "label": "M21:}",
+        "accept": true,
+        "token": "}",
+        "skip": false,
+        "members": [
+          "D21"
+        ]
+      },
+      {
+        "id": "M22",
+        "label": "M22:!=",
+        "accept": true,
+        "token": "!=",
+        "skip": false,
+        "members": [
+          "D22"
+        ]
+      },
+      {
+        "id": "M23",
+        "label": "M23:LINE_COMMENT",
+        "accept": true,
+        "token": "LINE_COMMENT",
+        "skip": true,
+        "members": [
+          "D23",
+          "D34"
+        ]
+      },
+      {
+        "id": "M24",
+        "label": "M24:<=",
+        "accept": true,
+        "token": "<=",
+        "skip": false,
+        "members": [
+          "D24"
+        ]
+      },
+      {
+        "id": "M25",
+        "label": "M25:==",
+        "accept": true,
+        "token": "==",
+        "skip": false,
+        "members": [
+          "D25"
+        ]
+      },
+      {
+        "id": "M26",
+        "label": "M26:>=",
+        "accept": true,
+        "token": ">=",
+        "skip": false,
+        "members": [
+          "D26"
+        ]
+      },
+      {
+        "id": "M27",
+        "label": "M27:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D28"
+        ]
+      },
+      {
+        "id": "M28",
+        "label": "M28:if",
+        "accept": true,
+        "token": "if",
+        "skip": false,
+        "members": [
+          "D29"
+        ]
+      },
+      {
+        "id": "M29",
+        "label": "M29:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D30"
+        ]
+      },
+      {
+        "id": "M30",
+        "label": "M30:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D31"
+        ]
+      },
+      {
+        "id": "M31",
+        "label": "M31:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D32"
+        ]
+      },
+      {
+        "id": "M32",
+        "label": "M32:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D33"
+        ]
+      },
+      {
+        "id": "M33",
+        "label": "M33:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D35"
+        ]
+      },
+      {
+        "id": "M34",
+        "label": "M34:int",
+        "accept": true,
+        "token": "int",
+        "skip": false,
+        "members": [
+          "D36"
+        ]
+      },
+      {
+        "id": "M35",
+        "label": "M35:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D37"
+        ]
+      },
+      {
+        "id": "M36",
+        "label": "M36:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D38"
+        ]
+      },
+      {
+        "id": "M37",
+        "label": "M37:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D39"
+        ]
+      },
+      {
+        "id": "M38",
+        "label": "M38:else",
+        "accept": true,
+        "token": "else",
+        "skip": false,
+        "members": [
+          "D40"
+        ]
+      },
+      {
+        "id": "M39",
+        "label": "M39:read",
+        "accept": true,
+        "token": "read",
+        "skip": false,
+        "members": [
+          "D41"
+        ]
+      },
+      {
+        "id": "M40",
+        "label": "M40:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D42"
+        ]
+      },
+      {
+        "id": "M41",
+        "label": "M41:IDENT",
+        "accept": true,
+        "token": "IDENT",
+        "skip": false,
+        "members": [
+          "D43"
+        ]
+      },
+      {
+        "id": "M42",
+        "label": "M42:while",
+        "accept": true,
+        "token": "while",
+        "skip": false,
+        "members": [
+          "D44"
+        ]
+      },
+      {
+        "id": "M43",
+        "label": "M43:write",
+        "accept": true,
+        "token": "write",
+        "skip": false,
+        "members": [
+          "D45"
+        ]
+      }
+    ],
+    "start": "M0",
+    "accept": [
+      "M1",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42",
+      "M43"
+    ],
+    "transitions": [
+      {
+        "from": "M0",
+        "to": "M1",
+        "symbols": [
+          "\\t",
+          "\\n",
+          "\\r",
+          "SP"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M2",
+        "symbols": [
+          "!"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M3",
+        "symbols": [
+          "("
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M4",
+        "symbols": [
+          ")"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M5",
+        "symbols": [
+          "*"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M6",
+        "symbols": [
+          "+"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M7",
+        "symbols": [
+          ","
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M8",
+        "symbols": [
+          "-"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M9",
+        "symbols": [
+          "/"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M10",
+        "symbols": [
+          "0-9"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M11",
+        "symbols": [
+          ";"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M12",
+        "symbols": [
+          "<"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M13",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M14",
+        "symbols": [
+          ">"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M15",
+        "symbols": [
+          "A-Z",
+          "_",
+          "a-d",
+          "f-h",
+          "j-q",
+          "s-v",
+          "x-z"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M16",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M17",
+        "symbols": [
+          "i"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M18",
+        "symbols": [
+          "r"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M19",
+        "symbols": [
+          "w"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M20",
+        "symbols": [
+          "{"
+        ]
+      },
+      {
+        "from": "M0",
+        "to": "M21",
+        "symbols": [
+          "}"
+        ]
+      },
+      {
+        "from": "M1",
+        "to": "M1",
+        "symbols": [
+          "\\t",
+          "\\n",
+          "\\r",
+          "SP"
+        ]
+      },
+      {
+        "from": "M2",
+        "to": "M22",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "M9",
+        "to": "M23",
+        "symbols": [
+          "/"
+        ]
+      },
+      {
+        "from": "M10",
+        "to": "M10",
+        "symbols": [
+          "0-9"
+        ]
+      },
+      {
+        "from": "M12",
+        "to": "M24",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "M13",
+        "to": "M25",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "M14",
+        "to": "M26",
+        "symbols": [
+          "="
+        ]
+      },
+      {
+        "from": "M15",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "M16",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-k",
+          "m-z"
+        ]
+      },
+      {
+        "from": "M16",
+        "to": "M27",
+        "symbols": [
+          "l"
+        ]
+      },
+      {
+        "from": "M17",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-e",
+          "g-m",
+          "o-z"
+        ]
+      },
+      {
+        "from": "M17",
+        "to": "M28",
+        "symbols": [
+          "f"
+        ]
+      },
+      {
+        "from": "M17",
+        "to": "M29",
+        "symbols": [
+          "n"
+        ]
+      },
+      {
+        "from": "M18",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "M18",
+        "to": "M30",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "M19",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-g",
+          "i-q",
+          "s-z"
+        ]
+      },
+      {
+        "from": "M19",
+        "to": "M31",
+        "symbols": [
+          "h"
+        ]
+      },
+      {
+        "from": "M19",
+        "to": "M32",
+        "symbols": [
+          "r"
+        ]
+      },
+      {
+        "from": "M23",
+        "to": "M23",
+        "symbols": [
+          "!",
+          "(",
+          ")",
+          "*",
+          "+",
+          ",",
+          "-",
+          "/",
+          "0-9",
+          ";",
+          "<",
+          "=",
+          ">",
+          "A-Z",
+          "_",
+          "a-z",
+          "{",
+          "}",
+          "\\t",
+          "\\r",
+          "SP",
+          "OTHER"
+        ]
+      },
+      {
+        "from": "M27",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-r",
+          "t-z"
+        ]
+      },
+      {
+        "from": "M27",
+        "to": "M33",
+        "symbols": [
+          "s"
+        ]
+      },
+      {
+        "from": "M28",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "M29",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-s",
+          "u-z"
+        ]
+      },
+      {
+        "from": "M29",
+        "to": "M34",
+        "symbols": [
+          "t"
+        ]
+      },
+      {
+        "from": "M30",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "b-z"
+        ]
+      },
+      {
+        "from": "M30",
+        "to": "M35",
+        "symbols": [
+          "a"
+        ]
+      },
+      {
+        "from": "M31",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-h",
+          "j-z"
+        ]
+      },
+      {
+        "from": "M31",
+        "to": "M36",
+        "symbols": [
+          "i"
+        ]
+      },
+      {
+        "from": "M32",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-h",
+          "j-z"
+        ]
+      },
+      {
+        "from": "M32",
+        "to": "M37",
+        "symbols": [
+          "i"
+        ]
+      },
+      {
+        "from": "M33",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "M33",
+        "to": "M38",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "M34",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "M35",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-c",
+          "e-z"
+        ]
+      },
+      {
+        "from": "M35",
+        "to": "M39",
+        "symbols": [
+          "d"
+        ]
+      },
+      {
+        "from": "M36",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-k",
+          "m-z"
+        ]
+      },
+      {
+        "from": "M36",
+        "to": "M40",
+        "symbols": [
+          "l"
+        ]
+      },
+      {
+        "from": "M37",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-s",
+          "u-z"
+        ]
+      },
+      {
+        "from": "M37",
+        "to": "M41",
+        "symbols": [
+          "t"
+        ]
+      },
+      {
+        "from": "M38",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "M39",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "M40",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "M40",
+        "to": "M42",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "M41",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-d",
+          "f-z"
+        ]
+      },
+      {
+        "from": "M41",
+        "to": "M43",
+        "symbols": [
+          "e"
+        ]
+      },
+      {
+        "from": "M42",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      },
+      {
+        "from": "M43",
+        "to": "M15",
+        "symbols": [
+          "0-9",
+          "A-Z",
+          "_",
+          "a-z"
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "before_states": 46,
+    "after_states": 44,
+    "reduced_states": 2
+  }
+}

@@ -1,10 +1,10 @@
-"""共享数据契约：Token、AST 节点与统一异常。
+"""团队共享基础数据模型（Token 与统一编译异常）。
 
-四个模块（词法生成器、语法生成器、语义与后端、可视化集成）都依赖本包，
-修改其中任何字段前请先与队友确认。
+本包由成员 A/B/C/D 共同依赖，遵循 ``docs/接口说明.md`` 中的共享契约：
+- :class:`Token`：词法分析器输出的单词符号内部表达；
+- :class:`CompilerError` 及其子类：词法、语法、语义、代码生成阶段的统一异常体系。
 """
 
-from .ast_nodes import ASTNode
 from .errors import (
     CodegenError,
     CompilerError,
@@ -13,15 +13,16 @@ from .errors import (
     SemanticError,
     SyntaxError,
 )
-from .token import Token
+from .token import EOF_TOKEN_TYPE, Token, make_eof
 
 __all__ = [
-    "ASTNode",
-    "Token",
+    "CodegenError",
     "CompilerError",
+    "EOF_TOKEN_TYPE",
     "LexicalError",
     "ParserError",
-    "SyntaxError",
     "SemanticError",
-    "CodegenError",
+    "SyntaxError",
+    "Token",
+    "make_eof",
 ]
