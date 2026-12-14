@@ -1,1 +1,11 @@
+# 运行时的编译器核心只依赖 Python 标准库（见 AGENTS.md 2.1）。
+# 下面这些是测试、可视化与演示需要的可选依赖。
+
 pytest>=8.0
+
+# Graphviz 的 Python 包不是必需：src/visualizer/render.py 直接调用本机 dot 命令。
+# 若想用 graphviz 包画图可取消注释：
+# graphviz>=0.20
+
+# 可选：命令行演示若改用 Streamlit 再安装；当前实现使用标准库 http.server。
+# streamlit>=1.30

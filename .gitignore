@@ -30,3 +30,6 @@ output/
 *.ll
 *.s
 *.dot
+
+# 本地工具链（Graphviz 便携版 / LLVM 解压目录，不入库）
+tools/

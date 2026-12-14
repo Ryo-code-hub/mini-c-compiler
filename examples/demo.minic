@@ -1,0 +1,22 @@
+// demo.minic -- 答辩演示主程序
+// 覆盖五类必测语句：变量声明、赋值、条件分支（含 if-else 嵌套）、循环、输入输出。
+// 推荐输入：3
+// 期望输出：30 3（先打印 i==3 分支的 30，再打印 sum=3）
+int n;
+int i;
+int sum;
+
+read(n);
+
+sum = 0;
+i = 1;
+while (i <= n) {
+  if (i == 3) {
+    write(i * 10);
+  } else {
+    sum = sum + i;
+  }
+  i = i + 1;
+}
+
+write(sum);
