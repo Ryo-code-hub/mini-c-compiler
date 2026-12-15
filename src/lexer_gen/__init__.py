@@ -7,7 +7,7 @@
 4. ``dfa``：子集法（ε-closure / move）将 NFA 确定化为 DFA；
 5. ``minimize``：等价状态法（分区细化）实现多 Token DFA 最小化；
 6. ``export_dfa``：导出最小化前后 DFA 为 JSON，对接可视化模块；
-7. （后续 PR）``generator``（代码生成独立词法分析器）。
+7. ``generator``：代码生成独立可运行的表驱动词法分析器。
 """
 
 from .dfa import (
@@ -20,6 +20,7 @@ from .dfa import (
     subset_construction,
 )
 from .export_dfa import build_dfa_bundle_dict, compress_symbols, dfa_to_dict, export_dfa_bundle
+from .generator import LexerBuildResult, build_lexer, generate, generate_lexer, render_lexer_source
 from .minimize import minimize_dfa
 from .nfa import (
     NFA,
@@ -47,6 +48,7 @@ __all__ = [
     "DFAState",
     "LexRule",
     "LexRuleSet",
+    "LexerBuildResult",
     "NFA",
     "NFAFragment",
     "NFAState",
@@ -55,6 +57,7 @@ __all__ = [
     "RegexTokenKind",
     "build_combined_nfa",
     "build_dfa_bundle_dict",
+    "build_lexer",
     "build_regex_nfa",
     "build_rule_nfa",
     "collect_alphabet",
@@ -62,12 +65,15 @@ __all__ = [
     "dfa_to_dict",
     "epsilon_closure",
     "export_dfa_bundle",
+    "generate",
+    "generate_lexer",
     "insert_concat",
     "minimize_dfa",
     "move",
     "parse_lex_file",
     "parse_lex_rules",
     "regex_to_postfix",
+    "render_lexer_source",
     "subset_construction",
     "to_postfix",
     "tokenize_regex",
