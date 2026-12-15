@@ -33,6 +33,16 @@ class Token:
             "col": self.col,
         }
 
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "Token":
+        """从 JSON 字典还原 Token，便于读取 output/tokens.json。"""
+        return cls(
+            type=str(data["type"]),
+            value=str(data["value"]),
+            line=int(data.get("line", 0)),
+            col=int(data.get("col", 0)),
+        )
+
 
 def make_eof(line: int, col: int) -> Token:
     """构造位于指定位置的 EOF 结束标记，供 LR(1) 语法分析器使用。"""

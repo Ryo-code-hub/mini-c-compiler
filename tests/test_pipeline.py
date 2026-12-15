@@ -94,9 +94,10 @@ def test_compile_renders_dfa_when_export_exists(fake_compiler, tmp_path) -> None
 # ---------------------------------------------------------------------------
 
 def test_missing_modules_raise_not_ready(tmp_path) -> None:
+    # 成员 A 的词法分析器已接入，流水线会继续前进到语法分析阶段。
     with pytest.raises(pipeline.CompilerNotReady) as info:
         pipeline.compile_source("int n;", out_dir=tmp_path / "x", do_opt=False, do_build=False)
-    assert info.value.stage == "词法分析"
+    assert info.value.stage == "语法分析"
     assert "尚未找到" in info.value.message
 
 
@@ -207,7 +208,8 @@ def test_write_llvm_ir_type_error(tmp_path, monkeypatch) -> None:
 
 
 def test_has_generator_discovers_module(monkeypatch, tmp_path) -> None:
-    assert pipeline.has_generator("lexer") is False
+    # 成员 A 的生成器已提交，真实模块应被自动发现。
+    assert pipeline.has_generator("lexer") is True
 
     module = type(sys)("src.lexer_gen")
     module.generate_lexer = lambda rules, out: Path(out).write_text("# generated", encoding="utf-8") or out
@@ -218,8 +220,9 @@ def test_has_generator_discovers_module(monkeypatch, tmp_path) -> None:
     assert produced.read_text(encoding="utf-8") == "# generated"
 
 
-def test_generate_lexer_not_ready(tmp_path) -> None:
-    with pytest.raises(pipeline.CompilerNotReady):
+def test_generate_lexer_requires_existing_rules(tmp_path) -> None:
+    # 生成器已接入；规则文件不存在时应直接暴露文件错误，而不是“模块未就绪”。
+    with pytest.raises(FileNotFoundError):
         pipeline.generate_lexer(tmp_path / "minic.lex", tmp_path / "out.py")
 
 

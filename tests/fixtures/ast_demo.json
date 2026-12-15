@@ -1,0 +1,147 @@
+{
+  "node_type": "Program",
+  "line": 1,
+  "col": 1,
+  "statements": [
+    {
+      "node_type": "VarDecl",
+      "line": 1,
+      "col": 1,
+      "name": "n",
+      "init": null
+    },
+    {
+      "node_type": "VarDecl",
+      "line": 2,
+      "col": 1,
+      "name": "sum",
+      "init": null
+    },
+    {
+      "node_type": "VarDecl",
+      "line": 3,
+      "col": 1,
+      "name": "i",
+      "init": null
+    },
+    {
+      "node_type": "ReadStmt",
+      "line": 4,
+      "col": 1,
+      "name": "n"
+    },
+    {
+      "node_type": "AssignStmt",
+      "line": 5,
+      "col": 1,
+      "name": "sum",
+      "value": {
+        "node_type": "Number",
+        "line": 5,
+        "col": 7,
+        "value": 0
+      }
+    },
+    {
+      "node_type": "AssignStmt",
+      "line": 6,
+      "col": 1,
+      "name": "i",
+      "value": {
+        "node_type": "Number",
+        "line": 6,
+        "col": 5,
+        "value": 1
+      }
+    },
+    {
+      "node_type": "WhileStmt",
+      "line": 7,
+      "col": 1,
+      "cond": {
+        "node_type": "RelExpr",
+        "line": 7,
+        "col": 7,
+        "op": "<=",
+        "left": {
+          "node_type": "Ident",
+          "line": 7,
+          "col": 8,
+          "name": "i"
+        },
+        "right": {
+          "node_type": "Ident",
+          "line": 7,
+          "col": 13,
+          "name": "n"
+        }
+      },
+      "body": {
+        "node_type": "CompoundStmt",
+        "line": 7,
+        "col": 17,
+        "statements": [
+          {
+            "node_type": "AssignStmt",
+            "line": 8,
+            "col": 1,
+            "name": "sum",
+            "value": {
+              "node_type": "BinaryExpr",
+              "line": 8,
+              "col": 8,
+              "op": "+",
+              "left": {
+                "node_type": "Ident",
+                "line": 8,
+                "col": 9,
+                "name": "sum"
+              },
+              "right": {
+                "node_type": "Ident",
+                "line": 8,
+                "col": 15,
+                "name": "i"
+              }
+            }
+          },
+          {
+            "node_type": "AssignStmt",
+            "line": 9,
+            "col": 1,
+            "name": "i",
+            "value": {
+              "node_type": "BinaryExpr",
+              "line": 9,
+              "col": 4,
+              "op": "+",
+              "left": {
+                "node_type": "Ident",
+                "line": 9,
+                "col": 5,
+                "name": "i"
+              },
+              "right": {
+                "node_type": "Number",
+                "line": 9,
+                "col": 9,
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "node_type": "WriteStmt",
+      "line": 11,
+      "col": 1,
+      "value": {
+        "node_type": "Ident",
+        "line": 11,
+        "col": 7,
+        "name": "sum"
+      }
+    }
+  ]
+}
