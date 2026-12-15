@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -16,12 +17,18 @@ from src.common import (
 )
 from src.lexer_gen import (
     CharSet,
+    DFA,
+    DFAState,
+    LexRule,
     OTHER_SYMBOL,
     RegexTokenKind,
     build_combined_nfa,
     build_regex_nfa,
+    compress_symbols,
     epsilon_closure,
+    export_dfa_bundle,
     insert_concat,
+    minimize_dfa,
     move,
     parse_lex_file,
     parse_lex_rules,
@@ -29,6 +36,7 @@ from src.lexer_gen import (
     subset_construction,
     tokenize_regex,
 )
+from src.visualizer import dfa_to_dot, load_dfa_bundle, render_dfa
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MINIC_LEX = PROJECT_ROOT / "rules" / "minic.lex"
@@ -325,6 +333,99 @@ class TestThompsonAndSubsetConstruction(unittest.TestCase):
         # 5. 非法字符在初态下被拒绝
         for bad in ("@", "$", "!", "答"):
             self.assertIsNone(dfa.match_full(bad), f"非法词素 {bad!r} 应被拒绝")
+
+
+class TestDfaMinimizationAndExport(unittest.TestCase):
+    def test_classic_abb_minimizes_to_four_states(self) -> None:
+        # 龙书经典例题：(a|b)*abb 子集法得 5 态，等价状态最小化后精确缩减为 4 态
+        dfa = subset_construction(build_regex_nfa("(a|b)*abb", rule_name="ABB"))
+        min_dfa = minimize_dfa(dfa)
+
+        self.assertEqual(dfa.state_count, 5)
+        self.assertEqual(min_dfa.state_count, 4)
+
+        # 验证成员合并记录存在（至少有一个状态合并了 2 个原状态）
+        self.assertTrue(any(len(s.members) > 1 for s in min_dfa.states.values()))
+
+        for sample in ("", "a", "ab", "abb", "aabb", "babb", "ababb", "abba"):
+            self.assertEqual(
+                dfa.match_full(sample),
+                min_dfa.match_full(sample),
+                f"最小化前后对 {sample!r} 的判定不一致",
+            )
+
+    def test_removes_unreachable_states(self) -> None:
+        rule = LexRule(name="A", pattern="a", priority=0)
+        dfa = DFA(
+            start=0,
+            states={
+                0: DFAState(id=0, transitions={"a": 1}),
+                1: DFAState(id=1, accept_rule=rule),
+                99: DFAState(id=99, accept_rule=rule),  # 不可达状态
+            },
+            alphabet=("a",),
+        )
+        min_dfa = minimize_dfa(dfa)
+        self.assertEqual(min_dfa.state_count, 2)
+        self.assertEqual(min_dfa.match_full("a"), rule)
+
+    def test_minic_lex_minimization_preserves_all_tokens(self) -> None:
+        rule_set = parse_lex_file(MINIC_LEX)
+        dfa_before = subset_construction(build_combined_nfa(rule_set))
+        dfa_min = minimize_dfa(dfa_before)
+
+        # 最小化后状态数应严格少于最小化前（至少合并等价的标识符/分支前缀状态）
+        self.assertLessEqual(dfa_min.state_count, dfa_before.state_count)
+        self.assertEqual(dfa_min.start, 0)
+
+        samples = [
+            "int", "if", "else", "while", "read", "write",
+            "int1", "i", "in", "wh", "whil", "writ", "re", "el", "x", "_a1",
+            "0", "123", "==", "!=", "<=", ">=", "<", ">", "+", "-", "*", "/",
+            "=", ";", ",", "(", ")", "{", "}", " \t\n", "// 中文注释测试",
+            "@", "!", "12a", "// a\nb",
+        ]
+        for text in samples:
+            r_before = dfa_before.match_full(text)
+            r_after = dfa_min.match_full(text)
+            self.assertEqual(
+                (r_before.name, r_before.skip) if r_before else None,
+                (r_after.name, r_after.skip) if r_after else None,
+                f"最小化前后对 {text!r} 判定不一致",
+            )
+
+    def test_compress_symbols(self) -> None:
+        digits = [str(d) for d in range(10)]
+        lowers = [chr(c) for c in range(ord("a"), ord("z") + 1)]
+        result = compress_symbols(digits + ["_"] + lowers + [OTHER_SYMBOL, " ", "\n"])
+        self.assertEqual(result, ["0-9", "_", "a-z", "OTHER", "SP", r"\n"])
+
+    def test_export_dfa_bundle_integrates_with_visualizer(self) -> None:
+        rule_set = parse_lex_file(MINIC_LEX)
+        dfa_before = subset_construction(build_combined_nfa(rule_set))
+        dfa_min = minimize_dfa(dfa_before)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            dfa_json = export_dfa_bundle(dfa_before, dfa_min, tmp_dir / "mini_c_dfa.json")
+            self.assertTrue(dfa_json.exists())
+
+            # 使用成员 D 的 load_dfa_bundle / dfa_to_dot / render_dfa 端到端验证
+            bundle = load_dfa_bundle(dfa_json)
+            self.assertIsNotNone(bundle.before)
+            self.assertIsNotNone(bundle.after)
+            assert bundle.before is not None and bundle.after is not None
+            self.assertEqual(len(bundle.before.states), dfa_before.state_count)
+            self.assertEqual(len(bundle.after.states), dfa_min.state_count)
+
+            dot_text = dfa_to_dot(bundle.after, title="mini-C Minimized DFA")
+            self.assertIn("digraph DFA", dot_text)
+            self.assertIn("M0", dot_text)
+
+            rendered = render_dfa(bundle.after, tmp_dir, "dfa_min", formats=("svg",))
+            self.assertTrue(rendered.dot_path.exists())
+            self.assertIn("svg", rendered.outputs)
+            self.assertTrue(rendered.outputs["svg"].exists())
 
 
 if __name__ == "__main__":

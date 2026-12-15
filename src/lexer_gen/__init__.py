@@ -5,7 +5,9 @@
 2. ``regex_parser``：正则表达式预处理（字符类展开、转义、显式连接）与中缀转后缀；
 3. ``nfa``：Thompson 算法构造单规则及多规则合并 ε-NFA；
 4. ``dfa``：子集法（ε-closure / move）将 NFA 确定化为 DFA；
-5. （后续 PR）``minimize``（等价状态最小化）、``export_dfa``（DFA 导出）与 ``generator``（代码生成）。
+5. ``minimize``：等价状态法（分区细化）实现多 Token DFA 最小化；
+6. ``export_dfa``：导出最小化前后 DFA 为 JSON，对接可视化模块；
+7. （后续 PR）``generator``（代码生成独立词法分析器）。
 """
 
 from .dfa import (
@@ -17,6 +19,8 @@ from .dfa import (
     move,
     subset_construction,
 )
+from .export_dfa import build_dfa_bundle_dict, compress_symbols, dfa_to_dict, export_dfa_bundle
+from .minimize import minimize_dfa
 from .nfa import (
     NFA,
     NFAFragment,
@@ -50,11 +54,16 @@ __all__ = [
     "RegexToken",
     "RegexTokenKind",
     "build_combined_nfa",
+    "build_dfa_bundle_dict",
     "build_regex_nfa",
     "build_rule_nfa",
     "collect_alphabet",
+    "compress_symbols",
+    "dfa_to_dict",
     "epsilon_closure",
+    "export_dfa_bundle",
     "insert_concat",
+    "minimize_dfa",
     "move",
     "parse_lex_file",
     "parse_lex_rules",
