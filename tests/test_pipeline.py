@@ -93,8 +93,14 @@ def test_compile_renders_dfa_when_export_exists(fake_compiler, tmp_path) -> None
 # 错误路径：统一错误对象带行列号
 # ---------------------------------------------------------------------------
 
-def test_missing_modules_raise_not_ready(tmp_path) -> None:
-    # 成员 A 的词法分析器已接入，流水线会继续前进到语法分析阶段。
+def test_missing_modules_raise_not_ready(monkeypatch, tmp_path) -> None:
+    # Isolate module discovery; the real parser may be installed.
+    import_module = pipeline._import_module
+    def without_parser(name):
+        if name == "src.generated.mini_c_parser":
+            return None, "parser unavailable in this test"
+        return import_module(name)
+    monkeypatch.setattr(pipeline, "_import_module", without_parser)
     with pytest.raises(pipeline.CompilerNotReady) as info:
         pipeline.compile_source("int n;", out_dir=tmp_path / "x", do_opt=False, do_build=False)
     assert info.value.stage == "语法分析"
@@ -244,3 +250,4 @@ def test_find_tool_honours_llvm_home(monkeypatch, tmp_path) -> None:
     monkeypatch.setenv("LLVM_HOME", str(tmp_path))
     monkeypatch.setattr(pipeline.shutil, "which", lambda name: None)
     assert pipeline._find_tool("clang") == str(fake_clang)
+
