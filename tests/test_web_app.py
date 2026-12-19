@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from src import web_app
+from src import pipeline, web_app
 from tests.conftest import FakeCompileError, install_fake_compiler
 
 
@@ -88,6 +88,15 @@ def test_compile_endpoint(fake_compiler, base_url) -> None:
     assert "define i32 @main" in data["ir"]
     assert data["report"]["stages"]["lex"]["ok"] is True
     assert data["images"] or data["dot_sources"]
+
+
+def test_compile_auto_degrades_without_llvm(fake_compiler, monkeypatch, base_url) -> None:
+    monkeypatch.setattr(pipeline, "toolchain_available", lambda name: False)
+    state, data = request_json(base_url + "/api/compile", {"source": "int n;\nn = 3;"})
+    assert state == 200
+    assert data["ok"] is True
+    assert "define i32 @main" in data["ir"]
+    assert any("opt" in warning or "clang" in warning for warning in data["warnings"])
 
 
 def test_compile_semantic_error_payload(monkeypatch, base_url) -> None:

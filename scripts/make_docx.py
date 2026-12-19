@@ -315,7 +315,7 @@ class Converter:
             ("项目名称", "mini-C 编译器与编译器生成器"),
             ("团队分工", "A 词法生成 · B 语法生成 · C 语义与后端 · D 可视化/集成/测试/文档"),
             ("代码仓库", "https://github.com/Ryo-code-hub/mini-c-compiler"),
-            ("文档版本", "v1.0（成员 D 总装，A/B/C 实现细节待联调补充）"),
+            ("文档版本", "v1.1（成员 D 总装 · A/B/C/D 联调实测完成，2026-12-18）"),
             ("完成日期", date.today().strftime("%Y-%m-%d")),
         ]
         table = doc.add_table(rows=len(info), cols=2)

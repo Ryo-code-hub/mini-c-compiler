@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src import cli
+from src import cli, pipeline
 from src.visualizer.render import RenderResult
 from tests.conftest import FakeCompileError, install_fake_compiler
 
@@ -75,11 +75,17 @@ def test_compile_lexical_error_returns_1(monkeypatch, tmp_path, capsys) -> None:
     assert "词法分析" in capsys.readouterr().err
 
 
-def test_compile_not_ready_reports(tmp_path, capsys) -> None:
+def test_compile_not_ready_reports(tmp_path, capsys, monkeypatch) -> None:
+    def missing(*args, **kwargs):
+        raise pipeline.CompilerNotReady("词法分析", "Lexer 类未接入（测试模拟）")
+
+    monkeypatch.setattr(pipeline, "compile_source", missing)
     source = write_source(tmp_path)
     code = cli.main(["compile", str(source), "-o", str(tmp_path / "out"), "--no-opt", "--no-build"])
     assert code == 1
-    assert "编译失败" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "编译失败" in err
+    assert "词法分析" in err
 
 
 def test_viz_ast_uses_renderer(monkeypatch, tmp_path, capsys) -> None:
@@ -133,7 +139,12 @@ def test_generate_lexer_only(monkeypatch, tmp_path, capsys) -> None:
     assert (tmp_path / "generated" / "mini_c_lexer.py").read_text(encoding="utf-8") == "# generated lexer"
 
 
-def test_generate_not_ready_returns_1(tmp_path, capsys) -> None:
+def test_generate_not_ready_returns_1(tmp_path, capsys, monkeypatch) -> None:
+    def missing(*args, **kwargs):
+        raise pipeline.CompilerNotReady("生成器", "生成器尚未接入（测试模拟）")
+
+    monkeypatch.setattr(pipeline, "generate_lexer", missing)
+    monkeypatch.setattr(pipeline, "generate_parser", missing)
     code = cli.main(
         ["generate", "--out-dir", str(tmp_path / "generated")]
     )
