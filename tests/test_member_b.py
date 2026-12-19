@@ -61,9 +61,11 @@ class ParserTests(unittest.TestCase):
     def test_repeatable_generation_and_conflict_report(self):
         with TemporaryDirectory() as tmp:
             out = generate_parser(ROOT / "rules/minic.cfg", Path(tmp) / "mini_c_parser.py")
-            self.assertEqual(out.read_bytes(),
-                             (ROOT / "src/generated/mini_c_parser.py").read_bytes())
-            meta = json.loads(out.with_name("mini_c_parser_tables.json").read_text())
+            # 用 read_text 统一换行符：Windows 下 core.autocrlf=true 时检出的
+            # 生成器文件是 CRLF，而生成器按 newline="\n" 写出 LF，字节比对会误报。
+            self.assertEqual(out.read_text(encoding="utf-8"),
+                             (ROOT / "src/generated/mini_c_parser.py").read_text(encoding="utf-8"))
+            meta = json.loads(out.with_name("mini_c_parser_tables.json").read_text(encoding="utf-8"))
             self.assertEqual(len(meta["rules"]), 38)  # 37 handout rules + augmentation
             self.assertTrue(meta["conflicts"])
             self.assertTrue(all(c["expected"] and c["terminal"]=="else"
@@ -83,18 +85,18 @@ class ParserTests(unittest.TestCase):
                 module.parse([Token("NUMBER", "0", 1, 1), eof])
 
     def test_group_sources_to_ir(self):
-        cases = json.loads((ROOT / "examples/expected.json").read_text())
+        cases = json.loads((ROOT / "examples/expected.json").read_text(encoding="utf-8"))
         with TemporaryDirectory() as tmp:
             for item in cases["programs"]:
                 with self.subTest(file=item["file"]):
-                    source = (ROOT / "examples" / item["file"]).read_text()
+                    source = (ROOT / "examples" / item["file"]).read_text(encoding="utf-8")
                     result = pipeline.compile_source(source, out_dir=Path(tmp) / Path(item["file"]).stem,
                                                      do_opt=False, do_build=False, render_formats=())
                     self.assertEqual(result.ast.node_type, "Program")
                     self.assertIn("define i32 @main", result.ir)
             for item in cases["errors"]:
                 with self.subTest(file=item["file"]):
-                    source = (ROOT / "examples" / item["file"]).read_text()
+                    source = (ROOT / "examples" / item["file"]).read_text(encoding="utf-8")
                     dest = Path(tmp) / Path(item["file"]).stem
                     if item["file"].endswith("semantic_divide_zero.minic"):
                         # The C contract currently warns on division by zero.

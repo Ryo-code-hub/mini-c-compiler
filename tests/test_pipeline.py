@@ -251,3 +251,27 @@ def test_find_tool_honours_llvm_home(monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(pipeline.shutil, "which", lambda name: None)
     assert pipeline._find_tool("clang") == str(fake_clang)
 
+
+def test_toolchain_available_prefers_builtin_lookup(monkeypatch) -> None:
+    monkeypatch.setattr(pipeline, "find_opt", lambda: "/usr/bin/opt")
+    monkeypatch.setattr(pipeline, "find_clang", lambda: None)
+    assert pipeline.toolchain_available("optimize") is True
+    assert pipeline.toolchain_available("build") is False
+    assert pipeline.toolchain_available("unknown") is False
+
+
+def test_toolchain_available_uses_member_c_wrapper_fallback(monkeypatch) -> None:
+    """无 opt、但成员 C 能用 clang -S -emit-llvm 回退时，Web 不应提前降级。"""
+    monkeypatch.setattr(pipeline, "find_opt", lambda: None)
+    monkeypatch.setattr(pipeline, "find_clang", lambda: None)
+    monkeypatch.setattr(pipeline, "_toolchain_entry", lambda name: object())
+
+    class FakeToolchain:
+        @staticmethod
+        def find_tool(name: str) -> str | None:
+            return r"C:\llvm-mingw\bin\clang.exe" if name == "clang" else None
+
+    monkeypatch.setattr(pipeline, "_import_module", lambda name: (FakeToolchain, None))
+    assert pipeline.toolchain_available("optimize") is True
+    assert pipeline.toolchain_available("build") is True
+
