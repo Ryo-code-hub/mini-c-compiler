@@ -331,6 +331,35 @@ def check_ast(ast: Any) -> Any:
     )
 
 
+def semantic_warnings(ast: Any) -> list[str]:
+    """收集语义分析器的告警（如「除以常量 0」只告警不报错）。
+
+    ``src.semantics.check(ast)`` 的契约只返回符号表摘要，不包含警告；
+    这里按同样的发现规则直接驱动 ``SemanticAnalyzer``/``analyzer`` 拿到
+    ``warnings``，让告警也能进入 ``report.json`` 与 CLI/Web 展示。
+    收集失败不应影响编译主流程，因此异常时返回空列表。
+    """
+    analyzer_class = _find_class(
+        "semantics", ("SemanticAnalyzer", "Checker", "SemanticChecker")
+    )
+    if analyzer_class is None:
+        return []
+    try:
+        analyzer = analyzer_class(ast) if _accepts_one_arg(analyzer_class) else analyzer_class()
+        for method_name in ("analyze", "check", "run"):
+            method = getattr(analyzer, method_name, None)
+            if callable(method):
+                if _required_positional_count(method) >= 1:
+                    method(ast)
+                else:
+                    method()
+                break
+        raw = getattr(analyzer, "warnings", [])
+        return [str(item) for item in raw]
+    except Exception:
+        return []
+
+
 def _accepts_one_arg(cls: type) -> bool:
     try:
         import inspect
@@ -507,6 +536,35 @@ def find_clang() -> str | None:
 
 def find_opt() -> str | None:
     return _find_tool("opt")
+
+
+def toolchain_available(name: str) -> bool:
+    """判断 ``optimize`` / ``build`` 在当前机器上是否有可用实现。
+
+    先查流水线内置的工具查找；若成员 C 的工具链封装已就位，再用它自己的
+    ``find_tool`` 探测（覆盖 llvm-mingw 等非 PATH 安装，以及没有 ``opt.exe``
+    时 ``clang -S -emit-llvm -O2`` 的回退路径）。这样 Web 与 CLI 的降级判断
+    与成员 C 实际能力保持一致。
+    """
+    if name == "optimize":
+        if find_opt() is not None:
+            return True
+    elif name == "build":
+        if find_clang() is not None:
+            return True
+    else:
+        return False
+
+    entry = _toolchain_entry(name)
+    if entry is None:
+        return False
+    module, _ = _import_module("src.codegen.toolchain")
+    find_tool = getattr(module, "find_tool", None)
+    if not callable(find_tool):
+        return False
+    if name == "optimize":
+        return bool(find_tool("opt") or find_tool("clang"))
+    return bool(find_tool("clang"))
 
 
 def _run_command(
@@ -757,6 +815,9 @@ def compile_source(
     began = time.perf_counter()
     try:
         symbol_table = check_ast(ast)
+        for warning in semantic_warnings(ast):
+            if warning not in result.warnings:
+                result.warnings.append(warning)
         if symbol_table is not None:
             (out_dir / "symbols.json").write_text(
                 json.dumps(to_jsonable(symbol_table), ensure_ascii=False, indent=2),
@@ -785,8 +846,8 @@ def compile_source(
     # ---- 5. 优化与机器码（可选，缺工具链时降级为警告） ---------------------
     if do_opt:
         began = time.perf_counter()
-        if find_opt() is None and _toolchain_entry("optimize") is None:
-            result.warnings.append("未找到 opt，已跳过 -O2 优化，仅保留原始 IR。")
+        if not toolchain_available("optimize"):
+            result.warnings.append("未找到 opt/clang 工具链，已跳过 -O2 优化，仅保留原始 IR。")
             stages["opt"] = {"ok": False, "reason": "opt not found"}
         else:
             try:
@@ -801,8 +862,8 @@ def compile_source(
     if do_build and result.ir_opt is not None:
         began = time.perf_counter()
         exe_name = f"{stem}.exe" if sys.platform == "win32" else stem
-        if find_clang() is None and _toolchain_entry("build") is None:
-            result.warnings.append("未找到 clang，已跳过机器码生成，仅保留 LLVM IR。")
+        if not toolchain_available("build"):
+            result.warnings.append("未找到 clang 工具链，已跳过机器码生成，仅保留 LLVM IR。")
             stages["build"] = {"ok": False, "reason": "clang not found"}
         else:
             try:

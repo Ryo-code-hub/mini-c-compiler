@@ -408,11 +408,11 @@ def build() -> Path:
             "    if state in accept: last = pos\n"
             "rollback(last)  // 回退多读的字符", size=11.5)
     textbox(s, 7.0, 5.55, 5.7, 1.0,
-            "最小化前后状态数、DFA 图与真实规则由成员 A 在联调后补充；"
-            "本页算法流程来自 AGENTS.md 的既定技术路线。", 11.5, False, MUTED)
+            "main 实测：`minic.lex` 生成 DFA 46 个状态，最小化后 44 个"
+            "（合并 2 个等价状态）；规则见 `rules/minic.lex`。", 11.5, False, MUTED)
     notes(s, "这一页讲词法生成器。核心是四个经典算法串起来：Thompson、子集法、最小化。"
              "最长匹配和关键字优先是 DFA 驱动器里的两个策略，不是另写规则。"
-             "具体状态数等 A 完成后补。")
+             "实测 main 的规则生成 46 个 DFA 状态，最小化后 44 个。")
 
     # ---------- 5 LR(1) ----------
     s = add_slide(prs, "语法：LR(1) 项目集与 ACTION / GOTO", "Parser · 成员 B", 5)
@@ -432,13 +432,13 @@ def build() -> Path:
             "  J = { [A -> αX·β, a] }\n"
             "  return closure(J)", size=11.5)
     add_table(s, 7.0, 1.35, 5.75, 2.35, [
-        ["状态", "if", "(", ")", "else", ";", "$"],
-        ["I0", "s3", "s4", "", "", "", ""],
-        ["I5", "", "", "s7", "s8", "", ""],
-        ["I9", "", "", "", "", "r12", ""],
-        ["I2", "", "", "", "", "", "acc"],
-    ], widths=[0.85, 0.75, 0.75, 0.75, 0.8, 0.85, 0.9], size=10.5)
-    textbox(s, 7.0, 3.85, 5.8, 0.3, "ACTION/GOTO 表片段（示意，真实表由 B 生成并导出）", 10.5, False, MUTED)
+        ["状态", "if", "else", "int", "IDENT", "$"],
+        ["I0", "s13", "", "s14", "s3", "r4"],
+        ["I7", "", "", "", "", "acc"],
+        ["I244", "r16", "s255", "r16", "r16", "r16"],
+        ["I256", "r16", "s262", "r16", "r16", ""],
+    ], widths=[0.95, 0.85, 0.9, 0.85, 0.95, 0.9], size=10.5)
+    textbox(s, 7.0, 3.85, 5.8, 0.3, "ACTION 表真实节选（main 生成：264 状态 / 1267 格）", 10.5, False, MUTED)
     bullets(s, 7.0, 4.25, 5.8, 2.4, [
         "移进填 `sN`，归约填 `rN`，接受填 `acc`",
         "GOTO 表处理非终结符转移",
@@ -446,7 +446,8 @@ def build() -> Path:
     ], size=13)
     notes(s, "语法生成器：文法拓广、项目、闭包、goto、分析表。"
              "强调 LR(1) 的向前看符号是具体终结符，而不是 FOLLOW 集合，所以冲突更少。"
-             "表格只是示意，真实 ACTION/GOTO 由 B 的生成器导出，联调时替换。")
+             "表格是 main 上真实生成的 ACTION 表节选：38 条产生式、264 个状态；"
+             "I244 与 I256 在 else 上出现移进/归约冲突，按约定优先移进。")
 
     # ---------- 6 悬空 else ----------
     s = add_slide(prs, "悬空 else 与错误定位", "Parser", 6)
@@ -508,20 +509,20 @@ def build() -> Path:
 
     # ---------- 8 IR ----------
     s = add_slide(prs, "LLVM IR 生成、优化与执行", "Backend · 成员 C", 8)
-    codebox(s, 0.55, 1.35, 6.15, 3.2,
+    codebox(s, 0.55, 1.35, 6.15, 3.35,
             "define i32 @main() {\n"
             "entry:\n"
-            "  %x = alloca i32\n"
-            "  store i32 1, i32* %x\n"
-            "  %v = load i32, i32* %x\n"
-            "  %c = icmp ne i32 %v, 0\n"
-            "  br i1 %c, label %then, label %end\n"
-            "then:\n"
-            "  call i32 @printf(i8* @fmt, i32 %v)\n"
-            "  br label %end\n"
-            "end:\n"
-            "  ret i32 0\n"
-            "}", size=11)
+            "  %n_s1 = alloca i32\n"
+            "  %i_s1 = alloca i32\n"
+            "  %sum_s1 = alloca i32\n"
+            "  %t1 = load i32, ptr %i_s1\n"
+            "  %t2 = load i32, ptr %n_s1\n"
+            "  %t3 = icmp sle i32 %t1, %t2\n"
+            "  %t4 = zext i1 %t3 to i32\n"
+            "  %t5 = icmp ne i32 %t4, 0\n"
+            "  br i1 %t5, label %while.body1, label %while.end2\n"
+            "while.body1:\n"
+            "  ...", size=10.5)
     bullets(s, 7.1, 1.35, 5.7, 3.4, [
         "指令集最小：`alloca / load / store / add / sub / mul / sdiv / icmp / br / call / ret`",
         "`if` / `while` 编译为基本块 + `br`，标签由生成器统一编号",
@@ -534,11 +535,12 @@ def build() -> Path:
             "clang out_opt.ll -o program.exe\n"
             "program.exe   # 现场输入输出", size=11.5)
     textbox(s, 0.55, 5.08, 6.15, 1.3,
-            "选择文本 IR + 命令行：可读、可 diff、可直接展示 O2 前后的常量折叠"
-            "与死代码消除，避免引入笨重的 LLVM C++ 绑定。", 12, False, MUTED)
+            "节选自 `examples/demo.minic` 的真实 IR（共 55 行、3 个 alloca）。"
+            "选择文本 IR + 命令行：可读、可 diff，便于展示 O2 前后对比。", 12, False, MUTED)
     notes(s, "后端选择文本 LLVM IR，用 opt 和 clang 命令行完成优化与机器码。"
              "两条类型规则要讲清楚：条件统一 i1，关系值统一 i32。"
-             "这一页的 IR 是结构示意，真实输出以 C 的实现为准。")
+             "代码框是 main 上 demo.minic 编译出的真实节选；本机缺 LLVM，"
+             "O2 前后差异与机器码执行在装有 opt/clang 的机器上补测。")
 
     # ---------- 9 可视化 ----------
     s = add_slide(prs, "可视化：DOT / SVG / 无 Graphviz 降级", "Visualizer · 成员 D", 9)
@@ -627,25 +629,24 @@ def build() -> Path:
         ["词法错误", "2", "非法字符、未闭合注释"],
         ["语法错误", "3", "缺分号、括号不匹配、连续比较"],
         ["语义错误", "3", "未声明、重复声明、除零"],
-        ["pytest 用例", "99", "单元 + 集成 + 端到端"],
-    ], widths=[2.2, 0.85, 3.15], size=11)
+        ["pytest 用例", "153/9", "通过 / 跳过（跳过均为缺 LLVM）"],
+    ], widths=[2.1, 0.95, 3.15], size=11)
     bullets(s, 7.0, 1.35, 5.85, 3.5, [
         "`expected.json` 是示例与测试的唯一真源",
         "正向：编译后比对 stdout；负向：断言阶段 + 行号",
-        "缺 A/B/C 或 LLVM 时 e2e 自动 skip，联调后自动启用",
-        "D 的模块用测试替身独立验证，不伪造队友代码",
-        "当前：84 passed / 15 skipped（等待联调）",
+        "A/B/C 已合入：前端到 IR 与错误断言在真实模块上全通过",
+        "缺 `opt`/`clang` 时仅 9 个机器码执行/环境用例 skip",
+        "当前：153 passed / 9 skipped / 34 subtests passed",
     ], size=13)
     codebox(s, 0.55, 5.15, 6.2, 1.3,
             "python -m pytest -q\n"
-            "# 84 passed, 15 skipped\n"
+            "# 153 passed, 9 skipped, 34 subtests passed\n"
             "python -m src.cli compile examples/demo.minic --run", size=11.5)
     textbox(s, 7.0, 5.2, 5.85, 1.4,
             "负向样例精确到行列号；演示时切一个缺分号样例，"
             "就能看到「阶段 + 行号 + 期望 Token」的完整报错。", 12, False, MUTED)
     notes(s, "测试分两层：单元测试覆盖可视化、流水线、CLI、Web；端到端测试覆盖五类语句和三类错误。"
-             "99 个用例里 15 个 e2e 现在自动跳过，因为 A/B/C 和 LLVM 还没进来，"
-             "这不是失败，是联调后自动生效。")
+             "A/B/C 已合入，pytest 实测 153 通过、9 跳过，跳过全是本机缺 LLVM 的机器码执行与环境用例。")
 
     # ---------- 12 演示 ----------
     s = add_slide(prs, "现场演示：一键编译 + Web 八 Tab", "Demo", 12)
@@ -681,7 +682,7 @@ def build() -> Path:
         "Issues 拆分任务并指派，看板 Todo / In Progress / Done",
         "联调顺序 A → B → C → D，按阶段验收",
     ], size=13.5)
-    textbox(s, 7.0, 1.35, 5.8, 0.3, "D 的 4 个堆叠 PR", 15, True, TEAL)
+    textbox(s, 7.0, 1.35, 5.8, 0.3, "D 的 4 个 PR（已合并）", 15, True, TEAL)
     pr_items = [
         ("#1", "feat/viz", "可视化与 SVG 兜底", "→ main"),
         ("#2", "feat/pipeline-cli", "流水线与 CLI", "→ feat/viz"),
@@ -695,8 +696,9 @@ def build() -> Path:
         textbox(s, 7.75, y + 0.26, 5.0, 0.24, what, 10.5, False, MUTED)
         y += 0.72
     textbox(s, 7.0, 4.75, 5.8, 1.35,
+            "PR #1~#14 已合并（含 A/B/C 的实现）；联调修复另提新分支走 PR 评审。"
             "过程材料（Contributors / Commit / Issues / 看板 / PR 评审截图）"
-            "在合并后从真实页面截取，见 `docs/过程管理指南.md`。", 11.5, False, MUTED)
+            "从真实页面截取，见 `docs/过程管理指南.md`。", 11.5, False, MUTED)
     notes(s, "过程管理不是形式：契约先行让四个人能并行；PR 评审保证代码被第二个人读过；"
              "看板让进度可见。D 的改动拆成 4 个可独立评审的 PR，按依赖顺序合并。"
              "截图必须来自真实操作，不伪造。")
@@ -706,7 +708,7 @@ def build() -> Path:
     quads = [
         ("完成度", "生成器 + 前端 + 后端 + 可视化 + CLI/Web + 测试"),
         ("难点", "LR(1) 项目集、DFA 最小化、IR 类型统一"),
-        ("不足", "开发机 Graphviz/LLVM 受限，A/B/C 联调待完成"),
+        ("不足", "本机缺 Graphviz/LLVM，真实渲染与机器码执行待补测"),
         ("展望", "更多语法特性、错误恢复、优化 Pass 可视化"),
     ]
     for i, (t, body) in enumerate(quads):

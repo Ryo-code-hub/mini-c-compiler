@@ -21,6 +21,9 @@
 | 2026-12-09 | DeepSeek | Web 演示 | 协助起草标准库 HTTP 服务与单页 HTML（8 个 Tab、data URL 内嵌图片） | 采纳，成员 D 复核接口与浏览器展示 | D（待签字） |
 | 2026-12-09 | DeepSeek | 测试与示例 | 协助编写 pytest 用例、8 个错误样例、`expected.json` 清单 | 采纳，成员 D 复核断言真实性 | D（待签字） |
 | 2026-12-09 | DeepSeek | 文档 | 协助整理接口说明、测试说明、过程管理清单、本记录与 PPT 大纲初稿 | 采纳初稿，成员 D 补充项目实际信息 | D（待签字） |
+| 2026-12-18 | DeepSeek | 联调修复 | A/B/C 合入 main 后定位 4 个测试失败并修复：旧 not-ready 测试适配真实模块、读取统一 UTF-8、parser 生成统一 `newline="\n"`、除零告警采集；另让 Web 在缺 `opt`/`clang` 时自动降级并补 1 个回归测试 | 采纳，成员 D 在真实 main 快照上复跑 153 通过 / 9 跳过 | D（待签字） |
+| 2026-12-19 | DeepSeek | PR #15 评审修复 | 按队友评审意见修复 Windows `core.autocrlf` 下 parser 生成一致性测试的换行误报（改为文本归一化比较）；Web/流水线降级判断改为 `toolchain_available()`，结合成员 C 封装的 llvm-mingw 与 `clang -S -emit-llvm` 回退能力，并补 2 个单元测试 | 采纳，成员 D 复跑 153 通过 / 9 跳过 | D（待签字） |
+| 2026-12-18 | DeepSeek | 文档与 PPT 更新 | 用 main 实测数据替换占位（DFA 46→44、LR(1) 264 状态 / 1267 ACTION 格、demo 55 行 IR），重建程序设计文档 docx 与答辩 pptx | 采纳，成员 D 核对其中的测试数字与截图占位 | D（待签字） |
 
 > 后续 A/B/C 若使用 AI 辅助，请各自在此表追加行（日期、场景、采纳与复核人），
 > 不要合并成模糊的一条“全程使用 AI”。

@@ -11,14 +11,15 @@
 
 | 成员 | 模块 | 状态 |
 | :--- | :--- | :--- |
-| A | 词法分析器生成器、`rules/minic.lex`、`src/generated/mini_c_lexer.py` | 待交付 |
-| B | 语法分析器生成器、`rules/minic.cfg`、`src/generated/mini_c_parser.py` | 待交付 |
-| C | 语义分析、LLVM IR 生成、`opt`/`clang` 封装 | 待交付 |
-| D | 可视化、统一 CLI、Web 演示、测试集、文档与 PPT | ✅ 已完成（等待 A/B/C 联调） |
+| A | 词法分析器生成器、`rules/minic.lex`、`src/generated/mini_c_lexer.py` | ✅ 已合入（PR #9~#12） |
+| B | 语法分析器生成器、`rules/minic.cfg`、`src/generated/mini_c_parser.py` | ✅ 已合入（PR #14） |
+| C | 语义分析、LLVM IR 生成、`opt`/`clang` 封装 | ✅ 已合入（PR #13） |
+| D | 可视化、统一 CLI、Web 演示、测试集、文档与 PPT | ✅ 已完成（真实链路联调通过） |
 
-> 成员 D 的模块按 `AGENTS.md` 的**接口契约**开发，可在 A/B/C 尚未提交时独立
-> 运行单元测试（用测试替身模拟分析器）；`pytest` 中的端到端用例会在检测到
-> 分析器或 LLVM 缺失时自动跳过，联调后自动启用。
+> 2026-12-18 联调状态：联调修复 PR #15（基于 main `38db357`）实测 `pytest` 153 通过、9 跳过（仅缺 LLVM 工具链的
+> 机器码执行/环境检查用例）；`python -m src.cli doctor` 通过 9/12，缺 Graphviz
+> `dot`、`clang`、`opt` 三个外部工具。`examples/demo.minic` 可编译出 Token、
+> AST、DFA 图与 55 行 LLVM IR。
 
 ## 环境要求
 
@@ -108,8 +109,9 @@ python -m pytest -q
 ```
 
 - 单元测试覆盖可视化、渲染、流水线、CLI、Web API、示例清单；
-- 端到端测试（`tests/test_examples_e2e.py`）在 A/B/C 与 LLVM 就绪后自动启用：
-  编译 6 个正向示例并比对 stdout，8 个负向样例断言错误阶段与行号。
+- 端到端测试（`tests/test_examples_e2e.py`）按依赖分两层：只依赖 A/B/C 的
+  「前端到 IR」与错误阶段/除零告警测试始终执行；需要 `opt`/`clang` 的机器码
+  执行测试在缺工具链时自动跳过。
 
 详见 [`docs/测试说明.md`](docs/测试说明.md)。
 
