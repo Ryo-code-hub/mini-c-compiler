@@ -682,7 +682,7 @@ def build() -> Path:
         "Issues 拆分任务并指派，看板 Todo / In Progress / Done",
         "联调顺序 A → B → C → D，按阶段验收",
     ], size=13.5)
-    textbox(s, 7.0, 1.35, 5.8, 0.3, "D 的 4 个 PR（已合并）", 15, True, TEAL)
+    textbox(s, 7.0, 1.35, 5.8, 0.3, "D 的 PR（均已合并）", 15, True, TEAL)
     pr_items = [
         ("#1", "feat/viz", "可视化与 SVG 兜底", "→ main"),
         ("#2", "feat/pipeline-cli", "流水线与 CLI", "→ feat/viz"),
@@ -696,11 +696,12 @@ def build() -> Path:
         textbox(s, 7.75, y + 0.26, 5.0, 0.24, what, 10.5, False, MUTED)
         y += 0.72
     textbox(s, 7.0, 4.75, 5.8, 1.35,
-            "PR #1~#14 已合并（含 A/B/C 的实现）；联调修复另提新分支走 PR 评审。"
+            "PR #1~#15 已合并（含 A/B/C 的实现与联调修复 PR #15）；"
             "过程材料（Contributors / Commit / Issues / 看板 / PR 评审截图）"
             "从真实页面截取，见 `docs/过程管理指南.md`。", 11.5, False, MUTED)
     notes(s, "过程管理不是形式：契约先行让四个人能并行；PR 评审保证代码被第二个人读过；"
-             "看板让进度可见。D 的改动拆成 4 个可独立评审的 PR，按依赖顺序合并。"
+             "看板让进度可见。D 的改动拆成 4 个可独立评审的 PR，按依赖顺序合并；"
+             "联调修复另走 PR #15，评审意见修改后复核通过并合并。"
              "截图必须来自真实操作，不伪造。")
 
     # ---------- 14 总结 ----------

@@ -16,10 +16,11 @@
 | C | 语义分析、LLVM IR 生成、`opt`/`clang` 封装 | ✅ 已合入（PR #13） |
 | D | 可视化、统一 CLI、Web 演示、测试集、文档与 PPT | ✅ 已完成（真实链路联调通过） |
 
-> 2026-12-18 联调状态：联调修复 PR #15（基于 main `38db357`）实测 `pytest` 153 通过、9 跳过（仅缺 LLVM 工具链的
-> 机器码执行/环境检查用例）；`python -m src.cli doctor` 通过 9/12，缺 Graphviz
-> `dot`、`clang`、`opt` 三个外部工具。`examples/demo.minic` 可编译出 Token、
-> AST、DFA 图与 55 行 LLVM IR。
+> 2026-12-22 联调状态：联调修复 PR #15 已通过队友评审并合入 main（合并提交
+> `ae29b5a`）；`pytest` 153 通过、9 跳过（仅缺 LLVM 工具链的机器码执行/环境
+> 检查用例）；`python -m src.cli doctor` 通过 9/12，缺 Graphviz `dot`、`clang`、
+> `opt` 三个外部工具。`examples/demo.minic` 可编译出 Token、AST、DFA 图与 55 行
+> LLVM IR。
 
 ## 环境要求
 
