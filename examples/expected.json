@@ -87,7 +87,8 @@
       "file": "errors/semantic_divide_zero.minic",
       "stage": "语义分析",
       "line": 3,
-      "reason": "除以常量 0"
+      "reason": "除以常量 0",
+      "warning": "除以常量 0"
     }
   ]
 }

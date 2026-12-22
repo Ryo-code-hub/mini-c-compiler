@@ -220,6 +220,15 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
             stdin_text = str(stdin_text)
         do_opt = payload.get("do_opt", True) is not False
         do_build = payload.get("do_build", True) is not False
+        # 演示机可能没装 LLVM：自动降级为「只到 IR」，并在 warnings 中说明，
+        # 而不是让整个编译失败；显式 false 仍然遵守。
+        notes: list[str] = []
+        if do_opt and not pipeline.toolchain_available("optimize"):
+            do_opt = False
+            notes.append("未找到 opt/clang 工具链，已跳过 -O2 优化，仅保留原始 IR。")
+        if do_build and not pipeline.toolchain_available("build"):
+            do_build = False
+            notes.append("未找到 clang 工具链，已跳过机器码生成，仅保留 LLVM IR。")
         stem = str(payload.get("stem") or "web")
 
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -247,6 +256,9 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
             return
 
         # 未渲染成功的 .dot 也回传文本，前端可退化为「查看 DOT 源码」。
+        for note in notes:
+            if note not in result.warnings:
+                result.warnings.append(note)
         dot_sources: dict[str, str] = {}
         for key, path in result.images.items():
             if path.suffix.lower() == ".dot" and path.exists():
