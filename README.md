@@ -151,7 +151,7 @@ mini-c-compiler/
 - [答辩 PPT 大纲](docs/答辩PPT大纲.md)：15 分钟答辩逐页提纲与演示脚本
 - [文档配图](docs/figures/)：AST 与简化 DFA 示例（由 `scripts/gen_docs_figures.py` 生成）
 - [过程管理指南](docs/过程管理指南.md)：分支/PR/评审/看板与截图清单
-- [GenAI 使用记录](docs/GenAI使用记录.md)：课程要求的工具使用说明
+- [GenAI 使用情况](docs/程序设计文档.md#8-genai-使用情况)：统一维护于《程序设计文档》第 8 节
 
 ## 团队分工
 
@@ -163,4 +163,4 @@ mini-c-compiler/
 | D | Graphviz 可视化、统一 CLI、Web 演示、测试集、文档与 PPT 总装 |
 
 > 课程红线：禁止直接复制粘贴团队不理解的 AI 生成代码；核心算法须能现场讲解。
-> 本仓库的 AI 协作记录见 [`docs/GenAI使用记录.md`](docs/GenAI使用记录.md)。
+> 本仓库的 AI 协作记录统一见 [`docs/程序设计文档.md`](docs/程序设计文档.md#8-genai-使用情况) 第 8 节。
